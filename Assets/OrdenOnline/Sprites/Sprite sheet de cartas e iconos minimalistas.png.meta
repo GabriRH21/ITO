@@ -1,0 +1,608 @@
+fileFormatVersion: 2
+guid: 482309bf71fe7064aacde3c94de27f02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2057094687323035216
+    second: Sprite sheet de cartas e iconos minimalistas_0
+  - first:
+      213: -4674544048870987736
+    second: Sprite sheet de cartas e iconos minimalistas_1
+  - first:
+      213: -3508316296747764229
+    second: Sprite sheet de cartas e iconos minimalistas_2
+  - first:
+      213: 6626891938469812819
+    second: Sprite sheet de cartas e iconos minimalistas_3
+  - first:
+      213: 5936019176429313544
+    second: Sprite sheet de cartas e iconos minimalistas_4
+  - first:
+      213: 111144784091938356
+    second: Sprite sheet de cartas e iconos minimalistas_5
+  - first:
+      213: 3176185028080751614
+    second: Sprite sheet de cartas e iconos minimalistas_6
+  - first:
+      213: -2083755744802878607
+    second: Sprite sheet de cartas e iconos minimalistas_7
+  - first:
+      213: 9153291088689381377
+    second: Sprite sheet de cartas e iconos minimalistas_8
+  - first:
+      213: -5070708269512782650
+    second: Sprite sheet de cartas e iconos minimalistas_9
+  - first:
+      213: 2131303617556026091
+    second: Sprite sheet de cartas e iconos minimalistas_10
+  - first:
+      213: -3797811937335014540
+    second: Sprite sheet de cartas e iconos minimalistas_11
+  - first:
+      213: -5144296355793043758
+    second: Sprite sheet de cartas e iconos minimalistas_12
+  - first:
+      213: -170448515328048265
+    second: Sprite sheet de cartas e iconos minimalistas_13
+  - first:
+      213: 5112069853178887348
+    second: Sprite sheet de cartas e iconos minimalistas_14
+  - first:
+      213: 1922836780562327996
+    second: Sprite sheet de cartas e iconos minimalistas_15
+  - first:
+      213: -4349079984269008042
+    second: Sprite sheet de cartas e iconos minimalistas_16
+  - first:
+      213: 6532753974489810824
+    second: Sprite sheet de cartas e iconos minimalistas_17
+  - first:
+      213: -2210157817474369095
+    second: Sprite sheet de cartas e iconos minimalistas_18
+  - first:
+      213: 7903648653558281931
+    second: Sprite sheet de cartas e iconos minimalistas_19
+  - first:
+      213: -8962358727532136671
+    second: Sprite sheet de cartas e iconos minimalistas_20
+  - first:
+      213: -7303415692699412828
+    second: Sprite sheet de cartas e iconos minimalistas_21
+  - first:
+      213: -8595939610949432948
+    second: Sprite sheet de cartas e iconos minimalistas_22
+  - first:
+      213: -3452903226119328043
+    second: Sprite sheet de cartas e iconos minimalistas_23
+  - first:
+      213: -4319142452135967603
+    second: Sprite sheet de cartas e iconos minimalistas_24
+  - first:
+      213: 8961544161400118264
+    second: Sprite sheet de cartas e iconos minimalistas_25
+  - first:
+      213: -606060409472894468
+    second: Sprite sheet de cartas e iconos minimalistas_26
+  - first:
+      213: 7904206161597946254
+    second: Sprite sheet de cartas e iconos minimalistas_27
+  - first:
+      213: 7509120034906247097
+    second: Sprite sheet de cartas e iconos minimalistas_28
+  - first:
+      213: -5369063401684451998
+    second: Sprite sheet de cartas e iconos minimalistas_29
+  - first:
+      213: 757442068106355582
+    second: Sprite sheet de cartas e iconos minimalistas_30
+  - first:
+      213: 6153823676998880691
+    second: Sprite sheet de cartas e iconos minimalistas_31
+  - first:
+      213: -3375306652111835736
+    second: Sprite sheet de cartas e iconos minimalistas_32
+  - first:
+      213: -5263380317450297469
+    second: Sprite sheet de cartas e iconos minimalistas_33
+  - first:
+      213: 1664511117998166294
+    second: Sprite sheet de cartas e iconos minimalistas_34
+  - first:
+      213: -8519189207667830475
+    second: Sprite sheet de cartas e iconos minimalistas_35
+  - first:
+      213: -722619117543961051
+    second: Sprite sheet de cartas e iconos minimalistas_36
+  - first:
+      213: -6985016165095592653
+    second: Sprite sheet de cartas e iconos minimalistas_37
+  - first:
+      213: 7890568604753679093
+    second: Sprite sheet de cartas e iconos minimalistas_38
+  - first:
+      213: -1444777126903612199
+    second: Sprite sheet de cartas e iconos minimalistas_39
+  - first:
+      213: -5538607684175623938
+    second: Sprite sheet de cartas e iconos minimalistas_40
+  - first:
+      213: -5073211458275324311
+    second: Sprite sheet de cartas e iconos minimalistas_41
+  - first:
+      213: 6229869828809524981
+    second: Sprite sheet de cartas e iconos minimalistas_42
+  - first:
+      213: 8700285843803472288
+    second: Sprite sheet de cartas e iconos minimalistas_43
+  - first:
+      213: 2052845589902763604
+    second: Sprite sheet de cartas e iconos minimalistas_44
+  - first:
+      213: 8026498145965698015
+    second: Sprite sheet de cartas e iconos minimalistas_45
+  - first:
+      213: 3566138104709704864
+    second: Sprite sheet de cartas e iconos minimalistas_46
+  - first:
+      213: -2249216732029244977
+    second: Sprite sheet de cartas e iconos minimalistas_47
+  - first:
+      213: -5983036744571683239
+    second: Sprite sheet de cartas e iconos minimalistas_48
+  - first:
+      213: -8344151799232448815
+    second: Sprite sheet de cartas e iconos minimalistas_49
+  - first:
+      213: 2012382946243059869
+    second: Sprite sheet de cartas e iconos minimalistas_50
+  - first:
+      213: -5271839197462136116
+    second: Sprite sheet de cartas e iconos minimalistas_51
+  - first:
+      213: -1829312099049728030
+    second: Sprite sheet de cartas e iconos minimalistas_52
+  - first:
+      213: -7845904065319347502
+    second: Sprite sheet de cartas e iconos minimalistas_53
+  - first:
+      213: -5808003362859329036
+    second: Sprite sheet de cartas e iconos minimalistas_54
+  - first:
+      213: -8060356380262118033
+    second: Sprite sheet de cartas e iconos minimalistas_55
+  - first:
+      213: 5859852381608424622
+    second: Sprite sheet de cartas e iconos minimalistas_56
+  - first:
+      213: 7138598679111287433
+    second: Sprite sheet de cartas e iconos minimalistas_57
+  - first:
+      213: 7413908988064157380
+    second: Sprite sheet de cartas e iconos minimalistas_58
+  - first:
+      213: -5311646537693688759
+    second: Sprite sheet de cartas e iconos minimalistas_59
+  - first:
+      213: 8578338491797027740
+    second: Sprite sheet de cartas e iconos minimalistas_60
+  - first:
+      213: 5234106141964993039
+    second: Sprite sheet de cartas e iconos minimalistas_61
+  - first:
+      213: -3308428905476778238
+    second: Sprite sheet de cartas e iconos minimalistas_62
+  - first:
+      213: 2338879841401321272
+    second: Sprite sheet de cartas e iconos minimalistas_63
+  - first:
+      213: -654607852652296500
+    second: Sprite sheet de cartas e iconos minimalistas_64
+  - first:
+      213: 7014199875007072655
+    second: Sprite sheet de cartas e iconos minimalistas_65
+  - first:
+      213: -638520632334513461
+    second: Sprite sheet de cartas e iconos minimalistas_66
+  - first:
+      213: 1011073879851125589
+    second: Sprite sheet de cartas e iconos minimalistas_67
+  - first:
+      213: 8957326742458419314
+    second: Sprite sheet de cartas e iconos minimalistas_68
+  - first:
+      213: 3727026975618151962
+    second: Sprite sheet de cartas e iconos minimalistas_69
+  - first:
+      213: 5002410088868918466
+    second: Sprite sheet de cartas e iconos minimalistas_70
+  - first:
+      213: -228434528334811042
+    second: Sprite sheet de cartas e iconos minimalistas_71
+  - first:
+      213: -2389360167424228778
+    second: Sprite sheet de cartas e iconos minimalistas_72
+  - first:
+      213: 3153509879908701206
+    second: Sprite sheet de cartas e iconos minimalistas_73
+  - first:
+      213: 4037031774217308451
+    second: Sprite sheet de cartas e iconos minimalistas_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 546
+        width: 402
+        height: 329
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3daa37473141c20800000000000000
+      internalID: 3176185028080751614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_8
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 540
+        width: 408
+        height: 342
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100441bbfb5070f70800000000000000
+      internalID: 9153291088689381377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_14
+      rect:
+        serializedVersion: 2
+        x: 1007
+        y: 601
+        width: 265
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bcf5b15278b1f640800000000000000
+      internalID: 5112069853178887348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_15
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 603
+        width: 217
+        height: 205
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb929724dd94faa10800000000000000
+      internalID: 1922836780562327996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_50
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 314
+        width: 815
+        height: 190
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d902fd6a0ab6deb10800000000000000
+      internalID: 2012382946243059869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_55
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 319
+        width: 736
+        height: 163
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d4c67e39cd32090800000000000000
+      internalID: -8060356380262118033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_66
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 59
+        width: 189
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca81ff2ed48327f0800000000000000
+      internalID: -638520632334513461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_67
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 53
+        width: 199
+        height: 197
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55bc33a365e080e00800000000000000
+      internalID: 1011073879851125589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_68
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 65
+        width: 162
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278475dd631de4c70800000000000000
+      internalID: 8957326742458419314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_69
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 68
+        width: 107
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a16b406a94f09b330800000000000000
+      internalID: 3727026975618151962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sprite sheet de cartas e iconos minimalistas_70
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 68
+        width: 184
+        height: 187
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4bcdfc8712c6540800000000000000
+      internalID: 5002410088868918466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 22cfcc35955c2e3488d40f112fb21b0a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Sprite sheet de cartas e iconos minimalistas_14: 5112069853178887348
+      Sprite sheet de cartas e iconos minimalistas_15: 1922836780562327996
+      Sprite sheet de cartas e iconos minimalistas_50: 2012382946243059869
+      Sprite sheet de cartas e iconos minimalistas_55: -8060356380262118033
+      Sprite sheet de cartas e iconos minimalistas_6: 3176185028080751614
+      Sprite sheet de cartas e iconos minimalistas_66: -638520632334513461
+      Sprite sheet de cartas e iconos minimalistas_67: 1011073879851125589
+      Sprite sheet de cartas e iconos minimalistas_68: 8957326742458419314
+      Sprite sheet de cartas e iconos minimalistas_69: 3727026975618151962
+      Sprite sheet de cartas e iconos minimalistas_70: 5002410088868918466
+      Sprite sheet de cartas e iconos minimalistas_8: 9153291088689381377
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

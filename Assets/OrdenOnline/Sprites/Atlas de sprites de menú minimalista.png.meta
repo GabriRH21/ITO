@@ -1,0 +1,552 @@
+fileFormatVersion: 2
+guid: 7f7bcbdec4f0de942800582ae3293815
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4491225379233589598
+    second: "Atlas de sprites de men\xFA minimalista_0"
+  - first:
+      213: -5022503234300869431
+    second: "Atlas de sprites de men\xFA minimalista_1"
+  - first:
+      213: -7016370136767269900
+    second: "Atlas de sprites de men\xFA minimalista_2"
+  - first:
+      213: -9077577401214187106
+    second: "Atlas de sprites de men\xFA minimalista_3"
+  - first:
+      213: 4863577527490753871
+    second: "Atlas de sprites de men\xFA minimalista_4"
+  - first:
+      213: -4934921300602491352
+    second: "Atlas de sprites de men\xFA minimalista_5"
+  - first:
+      213: 2243307199390129988
+    second: "Atlas de sprites de men\xFA minimalista_6"
+  - first:
+      213: -6887116863737372494
+    second: "Atlas de sprites de men\xFA minimalista_7"
+  - first:
+      213: -5735331902232645029
+    second: "Atlas de sprites de men\xFA minimalista_8"
+  - first:
+      213: 2657016569335003584
+    second: "Atlas de sprites de men\xFA minimalista_9"
+  - first:
+      213: 2898963051343826343
+    second: "Atlas de sprites de men\xFA minimalista_10"
+  - first:
+      213: -1940301873385478065
+    second: "Atlas de sprites de men\xFA minimalista_11"
+  - first:
+      213: 2404569665504981845
+    second: "Atlas de sprites de men\xFA minimalista_12"
+  - first:
+      213: 2401243980871518168
+    second: "Atlas de sprites de men\xFA minimalista_13"
+  - first:
+      213: -5790976109515795754
+    second: "Atlas de sprites de men\xFA minimalista_14"
+  - first:
+      213: 420512683032159054
+    second: "Atlas de sprites de men\xFA minimalista_15"
+  - first:
+      213: -3816466596031632523
+    second: "Atlas de sprites de men\xFA minimalista_16"
+  - first:
+      213: -222210375528694215
+    second: "Atlas de sprites de men\xFA minimalista_17"
+  - first:
+      213: 5015706166556659979
+    second: "Atlas de sprites de men\xFA minimalista_18"
+  - first:
+      213: 5300785886636508913
+    second: "Atlas de sprites de men\xFA minimalista_19"
+  - first:
+      213: -3182232460850897275
+    second: "Atlas de sprites de men\xFA minimalista_20"
+  - first:
+      213: 3806393504733169598
+    second: "Atlas de sprites de men\xFA minimalista_21"
+  - first:
+      213: 7305832211444661208
+    second: "Atlas de sprites de men\xFA minimalista_22"
+  - first:
+      213: -8937524791830847959
+    second: "Atlas de sprites de men\xFA minimalista_23"
+  - first:
+      213: -4387603164318182101
+    second: "Atlas de sprites de men\xFA minimalista_24"
+  - first:
+      213: -7699905450488738237
+    second: "Atlas de sprites de men\xFA minimalista_25"
+  - first:
+      213: -2076212686709986147
+    second: "Atlas de sprites de men\xFA minimalista_26"
+  - first:
+      213: -3097944069452594914
+    second: "Atlas de sprites de men\xFA minimalista_27"
+  - first:
+      213: 3374857443625604432
+    second: "Atlas de sprites de men\xFA minimalista_28"
+  - first:
+      213: 2243240541344933638
+    second: "Atlas de sprites de men\xFA minimalista_29"
+  - first:
+      213: 1613438520370363446
+    second: "Atlas de sprites de men\xFA minimalista_30"
+  - first:
+      213: -6057557678557568842
+    second: "Atlas de sprites de men\xFA minimalista_31"
+  - first:
+      213: -1108882632181078411
+    second: "Atlas de sprites de men\xFA minimalista_32"
+  - first:
+      213: 6932964475392417905
+    second: "Atlas de sprites de men\xFA minimalista_33"
+  - first:
+      213: -793676886029263042
+    second: "Atlas de sprites de men\xFA minimalista_34"
+  - first:
+      213: 5762887559560684967
+    second: "Atlas de sprites de men\xFA minimalista_35"
+  - first:
+      213: -7603998245744784645
+    second: "Atlas de sprites de men\xFA minimalista_36"
+  - first:
+      213: 3864171035125571030
+    second: "Atlas de sprites de men\xFA minimalista_37"
+  - first:
+      213: -7995327580268285248
+    second: "Atlas de sprites de men\xFA minimalista_38"
+  - first:
+      213: 3553303546427993489
+    second: "Atlas de sprites de men\xFA minimalista_39"
+  - first:
+      213: -1589195683759294686
+    second: "Atlas de sprites de men\xFA minimalista_40"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_0"
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 421
+        width: 306
+        height: 442
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59ef67dfa9045e30800000000000000
+      internalID: 4491225379233589598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_1"
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 729
+        width: 695
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c40f343beb7c4ab0800000000000000
+      internalID: -5022503234300869431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_4"
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 422
+        width: 329
+        height: 441
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f45b8af2ef5ee7340800000000000000
+      internalID: 4863577527490753871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_5"
+      rect:
+        serializedVersion: 2
+        x: 869
+        y: 585
+        width: 694
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e64133933a38bb0800000000000000
+      internalID: -4934921300602491352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_7"
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 222
+        width: 176
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0e452b3bb0c60a0800000000000000
+      internalID: -6887116863737372494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_9"
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 48
+        width: 183
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c93a890e7e9fd420800000000000000
+      internalID: 2657016569335003584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_10"
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 233
+        width: 133
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adc45c298f2b3820800000000000000
+      internalID: 2898963051343826343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_11"
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 41
+        width: 120
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4865dfe9b9a215e0800000000000000
+      internalID: -1940301873385478065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_12"
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 442
+        width: 702
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 553ba1eee5fbe5120800000000000000
+      internalID: 2404569665504981845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_15"
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 42
+        width: 138
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e43ada7ae06f5d500800000000000000
+      internalID: 420512683032159054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_16"
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 232
+        width: 135
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57be366f9df290bc0800000000000000
+      internalID: -3816466596031632523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_22"
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 238
+        width: 129
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbf3c730b7836560800000000000000
+      internalID: 7305832211444661208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Atlas de sprites de men\xFA minimalista_23"
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 26
+        width: 102
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92edcab0e8887f380800000000000000
+      internalID: -8937524791830847959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 80c7131d528974c42a341f6017a6b5d0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Atlas de sprites de men\xFA minimalista_0": 4491225379233589598
+      "Atlas de sprites de men\xFA minimalista_1": -5022503234300869431
+      "Atlas de sprites de men\xFA minimalista_10": 2898963051343826343
+      "Atlas de sprites de men\xFA minimalista_11": -1940301873385478065
+      "Atlas de sprites de men\xFA minimalista_12": 2404569665504981845
+      "Atlas de sprites de men\xFA minimalista_15": 420512683032159054
+      "Atlas de sprites de men\xFA minimalista_16": -3816466596031632523
+      "Atlas de sprites de men\xFA minimalista_22": 7305832211444661208
+      "Atlas de sprites de men\xFA minimalista_23": -8937524791830847959
+      "Atlas de sprites de men\xFA minimalista_4": 4863577527490753871
+      "Atlas de sprites de men\xFA minimalista_5": -4934921300602491352
+      "Atlas de sprites de men\xFA minimalista_7": -6887116863737372494
+      "Atlas de sprites de men\xFA minimalista_9": 2657016569335003584
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
