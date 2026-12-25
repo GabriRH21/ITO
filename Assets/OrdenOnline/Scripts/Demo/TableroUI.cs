@@ -11,6 +11,8 @@ namespace OrdenOnline
         [SerializeField, InspectorName("AddCardButton")] private Button inicial;
         [SerializeField, InspectorName("Card (prefab)")] private CartaUI cartaPrefab;
         [SerializeField, InspectorName("AddCardButton (prefab)")] private Button masPrefab;
+        [SerializeField, InspectorName("spriteSelected")] private Sprite selectedSprite;
+        [SerializeField, InspectorName("sprite notSelected")] private Sprite nonSelectedSprite;
         [SerializeField] private Color seleccionado = new Color(.2f,.45f,1f,1f);
         private readonly List<CartaUI> cartas = new List<CartaUI>();
         private readonly List<Button> huecos = new List<Button>();
@@ -57,6 +59,7 @@ namespace OrdenOnline
                 b.interactable = puedeElegir && (s.Phase==RoundPhase.WritingAnswer ||
                     Array.IndexOf(s.AvailablePositions,i)>=0);
                 b.targetGraphic.color = i==elegido ? seleccionado : colores[i];
+                b.gameObject.GetComponent<Image>().sprite = i == elegido ? selectedSprite : nonSelectedSprite;
             }
         }
     }

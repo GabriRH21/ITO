@@ -341,12 +341,12 @@ namespace OrdenOnline
             {
                 case RoundPhase.WaitingForPlacement:
                     Answer.text="Tu carta ya está en la mesa";
-                    Boton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && Valida());
+                    Boton(s.CanPlace ? "Publicar" : "Esperando…",s.CanPlace && Valida());
                     break;
                 case RoundPhase.WritingAnswer:
                     Answer.text=autor ? borrador : s.ActivePlayerName+" está eligiendo posición";
                     Autor.text=autor ? "Pulsa un + para publicar y votar" : "";
-                    Boton(autor ? "Cancelar" : "Publicar respuesta",autor);
+                    Boton(autor ? "Cancelar" : "Publicar",autor);
                     break;
                 case RoundPhase.Voting:
                     Answer.text=s.PendingAnswer;
