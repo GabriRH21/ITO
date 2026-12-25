@@ -1,280 +1,368 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace OrdenOnline
 {
-    // Temporary desktop/Editor UI for connection and protocol testing.
-    // Replace this component with your own Canvas and scripts.
+    // Attach to Online, OUTSIDE MainMenu. No UI objects are instantiated here.
     public sealed class OnlineTestPanel : MonoBehaviour
     {
-        private string playerName = "Jugador";
-        private string code = "";
-        private Dictionary<string, KeyValuePair<string, string>> questionsBatery = new Dictionary<string, KeyValuePair<string, string>>() {
-            {
-                "Te enfrentas en un combate de vida o muerte contra cualquier animal real.\nTu numero son las posibilidades que tienes de sobrevivir",
-                new KeyValuePair<string, string> ("Sobrevives siempre","Nunca sobrevives") 
-            },
-            {
-                "Te despiertas mañana con un superpoder.\nTu número representa lo útil que sería en tu día a día",
-                new KeyValuePair<string, string>("Completamente inútil", "Te soluciona la vida")
-            },
-            {
-                "Estás atrapado en una isla desierta y solo puedes llevarte un objeto.\nTu número representa su utilidad",
-                new KeyValuePair<string, string>("No sirve para nada", "Supervivencia garantizada")
-            },
-            {
-                "Tienes que comer el mismo alimento durante el resto de tu vida.\nTu número representa lo feliz que serías",
-                new KeyValuePair<string, string>("Una auténtica pesadilla", "Un sueño hecho realidad")
-            },
-            {
-                "Te encuentras a un personaje de real o de ficción en un callejón oscuro.\nTu número representa el miedo que sentirías",
-                new KeyValuePair<string, string>("Le pedirías una foto", "Te desmayas del miedo")
-            },
-            {
-                "Tienes que enfrentarte a un personaje de real o de ficción en una pelea.\nTu número representa la dificultad de vencerle",
-                new KeyValuePair<string, string>("Ganas sin esfuerzo", "No tienes ninguna posibilidad")
-            },
-            {
-                "Te ocurre algo vergonzoso delante de la persona que te gusta.\nTu número representa la vergüenza que sentirías",
-                new KeyValuePair<string, string>("Te da exactamente igual", "Cambias de identidad y de país")
-            },
-            {
-                "Te regalan algo por tu cumpleaños.\nTu número representa la ilusión que te haría recibirlo",
-                new KeyValuePair<string, string>("Preferirías no recibir nada", "El mejor regalo de tu vida")
-            },
-            {
-                "Tienes que vivir dentro del universo de una película, serie o videojuego.\nTu número representa lo agradable que sería vivir allí",
-                new KeyValuePair<string, string>("Un infierno absoluto", "El paraíso")
-            },
-            {
-                "Empieza un apocalipsis zombi y puedes elegir a un famoso como compañero.\nTu número representa lo útil que sería",
-                new KeyValuePair<string, string>("Te condena desde el primer minuto", "sobrevives sin ningun problema")
-            },
-            {
-                "Tienes que utilizar un objeto cotidiano como arma contra zombis.\nTu número representa su efectividad",
-                new KeyValuePair<string, string>("Es mejor ir desarmado", "La herramienta definitiva")
-            },
-            {
-                "Te ofrecen un trabajo con el mismo sueldo que cualquier otro.\nTu número representa las ganas que tendrías de aceptarlo",
-                new KeyValuePair<string, string>("Ni aunque me paguen el triple", "El trabajo de mis sueños")
-            },
-            {
-                "Tienes una primera cita y la otra persona hace algo inesperado.\nTu número representa lo grande que es la red flag",
-                new KeyValuePair<string, string>("Hasta te parece adorable", "Sales corriendo")
-            },
-            {
-                "Te despiertas convertido en un animal durante un año.\nTu número representa lo contento que estarías",
-                new KeyValuePair<string, string>("La peor transformación posible", "No quieres volver a ser humano")
-            },
-            {
-                "Tienes que compartir piso con un personaje real o de ficción.\nTu número representa lo buena que sería la convivencia",
-                new KeyValuePair<string, string>("No aguantas ni un día", "El compañero perfecto")
-            },
-            {
-                "Estás en una boda y ocurre algo inesperado.\nTu número representa cuánto arruinaría la celebración",
-                new KeyValuePair<string, string>("Nadie se da cuenta", "Se cancela la boda")
-            },
-            {
-                "Tienes que explicar un concepto a un niño de cinco años.\nTu número representa la dificultad de conseguir que lo entienda",
-                new KeyValuePair<string, string>("Lo entiende al instante", "Ni tú sabes explicarlo")
-            },
-            {
-                "Te quedas encerrado accidentalmente durante 24 horas en un establecimiento.\nTu número representa lo bien que te lo pasarías",
-                new KeyValuePair<string, string>("Una tortura", "No quieres que te rescaten")
-            },
-            {
-                "Puedes eliminar para siempre una pequeña molestia de la vida cotidiana.\nTu número representa cuánto mejoraría tu vida",
-                new KeyValuePair<string, string>("Apenas notarías la diferencia", "Cambiaría tu vida por completo")
-            },
-            {
-                "Tienes que hacer algo delante de un estadio lleno de gente.\nTu número representa los nervios que sentirías",
-                new KeyValuePair<string, string>("Como si estuvieras en casa", "No eres capaz de salir al escenario")
-            },
-            {
-                "Un extraterrestre visita la Tierra y tienes que enseñarle un invento humano.\nTu número representa lo impresionado que quedaría",
-                new KeyValuePair<string, string>("Se ríe de nuestra especie", "Nos considera una civilización superior")
-            },
-            {
-                "Tienes que sobrevivir una semana en una época histórica.\nTu número representa la dificultad de sobrevivir",
-                new KeyValuePair<string, string>("Unas vacaciones", "No duras ni una hora")
-            },
-            {
-                "Te conceden la habilidad de dominar instantáneamente una disciplina.\nTu número representa cuánto te gustaría dominarla",
-                new KeyValuePair<string, string>("No me interesa absolutamente nada", "Daría cualquier cosa por conseguirlo")
-            },
-            {
-                "Estás intentando dormir y escuchas un sonido procedente del salón.\nTu número representa lo preocupado que estarías",
-                new KeyValuePair<string, string>("Sigues durmiendo tranquilamente", "Abandonas la casa")
-            },
-            {
-                "Tienes que ponerle a tu hijo el nombre de un objeto cotidiano.\nTu número representa lo mal que quedaría ese nombre",
-                new KeyValuePair<string, string>("Hasta suena bonito", "Te lo reprochará toda la vida")
-            },
-            {
-                "Te ofrecen un millón de euros a cambio de renunciar para siempre a algo.\nTu número representa lo difícil que sería aceptar",
-                new KeyValuePair<string, string>("¿Dónde tengo que firmar?", "Ni por todo el dinero del mundo")
-            },
-            {
-                "Tienes que organizar una fiesta temática.\nTu número representa lo divertida que sería la temática",
-                new KeyValuePair<string, string>("No vendría nadie", "La fiesta del siglo")
-            },
-            {
-                "Se filtra públicamente una parte de tu teléfono móvil.\nTu número representa lo grave que sería para ti",
-                new KeyValuePair<string, string>("No tengo nada que ocultar", "Abandono la sociedad")
-            },
-            {
-                "El mundo entero tiene que adoptar una nueva ley absurda.\nTu número representa el caos que provocaría",
-                new KeyValuePair<string, string>("La vida sigue igual", "Colapso de la civilización")
-            },
-            {
-                "Tienes que convencer a alguien de que has llegado tarde por un motivo concreto.\nTu número representa lo creíble que sería tu excusa",
-                new KeyValuePair<string, string>("No se lo cree nadie", "Imposible ponerlo en duda")
-            },
-            {
-                "Tienes que subir a un ring a pelear contra un personaje real.\n Tu número representa las posibilidades que tienes de ganarle",
-                new KeyValuePair<string, string>("Ganas sin esfuerzo", "Imposible ganar socio")
-            }
-        };
-        private string answer = "";
-        private int answerStage = -1;
-        private Vector2 scroll;
+        [Header("Canvas · MainMenu")]
+        [SerializeField, InspectorName("MainMenu")] private GameObject MainMenu;
+        [SerializeField, InspectorName("InputField User")] private TMP_InputField InputFieldUser;
+        [SerializeField, InspectorName("InputFieldCode")] private TMP_InputField InputFieldCode;
+        [SerializeField, InspectorName("Create")] private Button Create;
+        [SerializeField, InspectorName("Join")] private Button Join;
 
-        private async void Create(OnlineManager online) => await online.CreateRoom(playerName);
-        private async void Join(OnlineManager online) => await online.JoinRoom(code, playerName);
+        [Header("Opcionales")]
+        [SerializeField, InspectorName("playersInfo")] private TMP_Text playersInfo;
+        [SerializeField, InspectorName("Background")] private GameObject Background;
+        [SerializeField, InspectorName("Settings")] private Button Settings;
+        [SerializeField, InspectorName("HowToLogo")] private Button HowToLogo;
+        [SerializeField, InspectorName("HowToText")] private Button HowToText;
+        [SerializeField] private UnityEvent onSettings = new UnityEvent();
+        [SerializeField] private UnityEvent onHowTo = new UnityEvent();
 
-        private void OnGUI()
+        [Header("Conexión y partida")]
+        [Tooltip("Activado: solo este ordenador. Desactivado: Relay. En Web siempre se usa Relay.")]
+        [SerializeField] private bool modoLocal = false;
+
+        [Header("Canvas · LOBBY")]
+        [SerializeField, InspectorName("LOBBY")] private GameObject Lobby;
+        [SerializeField, InspectorName("people")] private TMP_Text people;
+        [SerializeField, InspectorName("Code")] private TMP_Text Code;
+        [SerializeField, InspectorName("Button")] private Button comenzar;
+
+        [Header("Canvas · GamePlayScene")]
+        [SerializeField, InspectorName("GamePlayScene")] private GameObject Gameplay;
+        [SerializeField, InspectorName("Title")] private TMP_Text Title;
+        [SerializeField, InspectorName("Question")] private TMP_Text Question;
+        [SerializeField, InspectorName("Posibilidad0")] private TMP_Text Posibilidad0;
+        [SerializeField, InspectorName("Posibilidad100")] private TMP_Text Posibilidad100;
+        [SerializeField, InspectorName("CardsBoard")] private TableroUI CardsBoard;
+        [SerializeField, InspectorName("NUMBER")] private TMP_Text NUMBER;
+        [SerializeField, InspectorName("ToVote")] private GameObject ToVote;
+        [SerializeField, InspectorName("Answer")] private TMP_Text Answer;
+        [SerializeField, InspectorName("Autor")] private TMP_Text Autor;
+        [SerializeField, InspectorName("ToType")] private GameObject ToType;
+        [SerializeField, InspectorName("InputField (TMP)")] private TMP_InputField entrada;
+        [SerializeField, InspectorName("ConfirmatioUploadButton")] private Button accion;
+        [SerializeField, InspectorName("ConfirmatioUploadButton / Text (TMP)")] private TMP_Text etiqueta;
+        [SerializeField, InspectorName("peopleWhoVoted")] private TMP_Text peopleWhoVoted;
+        [SerializeField, InspectorName("Settings (partida, opcional)")] private Button ajustesPartida;
+
+        private readonly BancoPreguntas banco = new BancoPreguntas();
+        private int elegido = -1, etapa = -1, nivel = -1;
+        private string borrador = "";
+        private bool Configurado => Lobby != null && people != null && Code != null && comenzar != null &&
+            Gameplay != null && Title != null && Question != null && Posibilidad0 != null &&
+            Posibilidad100 != null && CardsBoard != null && CardsBoard.Configurado && NUMBER != null &&
+            ToVote != null && Answer != null && Autor != null && ToType != null && entrada != null &&
+            accion != null && etiqueta != null && peopleWhoVoted != null;
+
+        private OnlineManager online;
+        private string infoOriginal;
+        private bool fondoActivo;
+        private bool enlazado;
+        private int ultimaPregunta = -1;
+        private bool Local
         {
-            var online = OnlineManager.Instance;
-            if (online == null) return;
-
-            GUILayout.BeginArea(new Rect(12, 12, Mathf.Max(200, Screen.width - 24),
-                Mathf.Max(200, Screen.height - 24)), GUI.skin.box);
-            scroll = GUILayout.BeginScrollView(scroll);
-            GUILayout.Label("Orden Online 0.4 · Unity " + Application.unityVersion);
-            GUILayout.Space(6);
-            var state = online.CurrentState;
-            if (state == null)
+            get
             {
-                answerStage = -1;
-                GUI.enabled = !online.IsBusy && !online.IsClosing;
-                GUILayout.Label("Nombre");
-                playerName = GUILayout.TextField(playerName, 24);
-#if !UNITY_WEBGL || UNITY_EDITOR
-                GUILayout.Label("Prueba en este ordenador · 127.0.0.1");
-                if (GUILayout.Button("Crear local")) _ = online.CreateLocalRoom(playerName);
-                if (GUILayout.Button("Entrar en local")) _ = online.JoinLocalRoom(playerName);
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return false;
+#else
+                return modoLocal;
 #endif
-                GUILayout.Label("Internet · Unity Relay");
-                if (GUILayout.Button("Crear sala privada")) Create(online);
-                GUILayout.Label("Código de sala");
-                code = GUILayout.TextField(code, 20);
-                if (GUILayout.Button("Entrar en sala")) Join(online);
-                GUI.enabled = true;
-                if (online.IsBusy) GUILayout.Label("Conectando...");
-                if (online.CanCancelJoin && GUILayout.Button("Cancelar entrada")) online.LeaveRoom();
             }
-            else
+        }
+
+        private void Awake()
+        {
+            infoOriginal = playersInfo != null ? playersInfo.text : "";
+            fondoActivo = Background != null && Background.activeSelf;
+        }
+
+        private void OnEnable() => Enlazar();
+        private void Start()
+        {
+            Enlazar();
+            if (!enlazado)
+                Debug.LogError("OnlineTestPanel: revisa OnlineManager y las referencias de MainMenu, LOBBY, GamePlayScene, TableroUI y CartaUI. Pon el script en Online, fuera de los paneles.", this);
+        }
+
+        private void Enlazar()
+        {
+            if (!Configurado || enlazado || OnlineManager.Instance == null || MainMenu == null ||
+                InputFieldUser == null || InputFieldCode == null || Create == null || Join == null ||
+                transform.IsChildOf(MainMenu.transform) ||
+                (Lobby != null && transform.IsChildOf(Lobby.transform)) ||
+                (Gameplay != null && transform.IsChildOf(Gameplay.transform))) return;
+            online = OnlineManager.Instance;
+            enlazado = true;
+            Create.onClick.AddListener(Crear);
+            Join.onClick.AddListener(Unirse);
+            InputFieldUser.onValueChanged.AddListener(AlEditar);
+            InputFieldCode.onValueChanged.AddListener(AlEditar);
+            if (Settings != null) Settings.onClick.AddListener(AbrirAjustes);
+            if (HowToLogo != null) HowToLogo.onClick.AddListener(AbrirAyuda);
+            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.AddListener(AbrirAyuda);
+            comenzar.onClick.AddListener(IniciarRondaAleatoria);
+            accion.onClick.AddListener(Accion);
+            entrada.characterLimit = 96;
+            entrada.onValueChanged.AddListener(EditarRespuesta);
+            CardsBoard.Elegido += Elegir;
+            if (ajustesPartida != null) ajustesPartida.onClick.AddListener(AbrirAjustes);
+            Answer.richText = Autor.richText = false;
+            online.OnError += MostrarError;
+            online.OnConnectionChanged += Actualizar;
+            online.OnStateChanged += AlCambiarEstado;
+            Actualizar();
+        }
+
+        private void OnDisable()
+        {
+            if (!enlazado) return;
+            enlazado = false;
+            if (comenzar != null) comenzar.onClick.RemoveListener(IniciarRondaAleatoria);
+            if (accion != null) accion.onClick.RemoveListener(Accion);
+            if (entrada != null) entrada.onValueChanged.RemoveListener(EditarRespuesta);
+            if (CardsBoard != null) CardsBoard.Elegido -= Elegir;
+            if (ajustesPartida != null) ajustesPartida.onClick.RemoveListener(AbrirAjustes);
+            if (Create != null) Create.onClick.RemoveListener(Crear);
+            if (Join != null) Join.onClick.RemoveListener(Unirse);
+            if (InputFieldUser != null) InputFieldUser.onValueChanged.RemoveListener(AlEditar);
+            if (InputFieldCode != null) InputFieldCode.onValueChanged.RemoveListener(AlEditar);
+            if (Settings != null) Settings.onClick.RemoveListener(AbrirAjustes);
+            if (HowToLogo != null) HowToLogo.onClick.RemoveListener(AbrirAyuda);
+            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.RemoveListener(AbrirAyuda);
+            if (online != null)
             {
-                GUILayout.Label(online.IsLocalRoom ? "Sala local · 127.0.0.1" : "Sala: " + online.RoomCode);
-                if (!online.IsLocalRoom && GUILayout.Button("Copiar código")) GUIUtility.systemCopyBuffer = online.RoomCode;
-                GUILayout.Label("Jugadores: " + state.Players.Length + "/12");
-                foreach (var player in state.Players)
-                    GUILayout.Label((player.IsHost ? "[Host] " : "") + player.Name +
-                        (player.Id == state.LocalPlayerId ? " (tú)" : "") +
-                        (player.HasPlaced ? " — colocó" : ""));
-
-                GUILayout.Space(8);
-                GUILayout.Label("Fase: " + state.Phase + " · Ronda " + state.Round);
-                if (!string.IsNullOrEmpty(state.Notice)) GUILayout.Label(state.Notice);
-
-                if (state.IsHost && (state.Phase == RoundPhase.Lobby || state.Phase == RoundPhase.Results))
-                {
-                    GUILayout.Label("Pregunta (ejemplo; tu base de preguntas irá aquí)");
-                    var actualQuest = questionsBatery.ElementAt(Random.Range(0, questionsBatery.Count));
-                    string question = GUILayout.TextField(actualQuest.Key, 180);
-                    string low = GUILayout.TextField(actualQuest.Value.Key, 60);
-                    string high = GUILayout.TextField(actualQuest.Value.Value, 60);
-                    GUI.enabled = state.Players.Length >= 2 && !online.IsBusy;
-                    if (GUILayout.Button("Iniciar ronda"))
-                        online.StartRound(new RoundQuestion(question, low, high));
-                    GUI.enabled = true;
-                }
-                if (state.Phase != RoundPhase.Lobby)
-                {
-                    GUILayout.Label(state.Question.Text);
-                    GUILayout.Label("1: " + state.Question.Low + "  —  100: " + state.Question.High);
-                    GUILayout.Label("Tu número: " + state.OwnNumber);
-                    GUILayout.Label("Tablero:");
-                    for (int i = 0; i < state.Board.Length; i++)
-                    {
-                        var card = state.Board[i];
-                        GUILayout.Label((i + 1) + ". " + card.Answer + " — " + card.PlayerName +
-                            " — " + (card.Number == 0 ? "[oculto]" : card.Number.ToString()));
-                    }
-
-                    if (state.Phase == RoundPhase.WaitingForPlacement)
-                    {
-                        GUI.enabled = state.CanPlace;
-                        if (GUILayout.Button("Colocar")) online.RequestPlaceCard();
-                        GUI.enabled = true;
-                    }
-                    if (state.Phase == RoundPhase.WritingAnswer)
-                    {
-                        GUILayout.Label(state.ActivePlayerName + " está escribiendo.");
-                        if (state.ActivePlayerId == state.LocalPlayerId)
-                        {
-                            if (answerStage != state.Stage) { answerStage = state.Stage; answer = ""; }
-                            answer = GUILayout.TextField(answer, 100);
-                            if (GUILayout.Button("Publicar respuesta")) online.SubmitAnswer(answer);
-                        }
-                    }
-                    if (state.Phase == RoundPhase.Discussion || state.Phase == RoundPhase.Voting)
-                    {
-                        GUILayout.Label("Respuesta de " + state.ActivePlayerName + ": " + state.PendingAnswer);
-                        GUILayout.Label("Discutid en vuestro canal de voz externo.");
-                        if (state.Phase == RoundPhase.Discussion && state.IsHost &&
-                            GUILayout.Button("Abrir votación")) online.StartVoting();
-                        if (state.Phase == RoundPhase.Voting)
-                        {
-                            GUILayout.Label(state.IsRunoff ? "Desempate" : "Votación");
-                            GUILayout.Label("Votos: " + state.VotesReceived + "/" + state.VotesNeeded);
-                            foreach (int slot in state.AvailablePositions)
-                            {
-                                string label = slot == 0 ? "Antes de todas" :
-                                    slot == state.Board.Length ? "Después de todas" :
-                                    "Entre " + state.Board[slot - 1].Answer + " y " + state.Board[slot].Answer;
-                                GUI.enabled = state.OwnVote < 0;
-                                if (GUILayout.Button("Hueco " + slot + ": " +
-                                    (state.Board.Length == 0 ? "Única posición" : label)))
-                                    online.VotePosition(slot);
-                                GUI.enabled = true;
-                            }
-                            if (state.IsHost && GUILayout.Button("Volver al debate y borrar votos"))
-                                online.ReopenDiscussion();
-                            if (state.OwnVote >= 0) GUILayout.Label("Tu voto: " + state.OwnVote);
-                        }
-                    }
-
-                    if ((state.Phase == RoundPhase.WritingAnswer || state.Phase == RoundPhase.Discussion) &&
-                        (state.IsHost || state.ActivePlayerId == state.LocalPlayerId) &&
-                        GUILayout.Button("Cancelar colocación")) online.CancelPlacement();
-
-                    if (state.Phase == RoundPhase.ReadyToReveal && state.IsHost &&
-                        GUILayout.Button("Revelar cartas")) online.RevealCards();
-                    if (state.Phase == RoundPhase.Results)
-                        GUILayout.Label(state.RoundWon ? "¡Orden correcto!" : "Orden incorrecto.");
-                    if (state.IsHost && GUILayout.Button("Volver al lobby (cancela la ronda)"))
-                        online.ReturnToLobby();
-                }
-                GUI.enabled = !online.IsBusy;
-                if (GUILayout.Button("Salir de la sala")) online.LeaveRoom();
-                GUI.enabled = true;
+                online.OnError -= MostrarError;
+                online.OnConnectionChanged -= Actualizar;
+                online.OnStateChanged -= AlCambiarEstado;
             }
+        }
 
-            if (!string.IsNullOrEmpty(online.LastError)) GUILayout.Label("Mensaje: " + online.LastError);
-            GUILayout.EndScrollView();
-            GUILayout.EndArea();
+        private void AbrirAjustes() => onSettings.Invoke();
+        private void AbrirAyuda() => onHowTo.Invoke();
+        private void Crear() => Conectar(true);
+        private void Unirse() => Conectar(false);
+        private bool Disponible => online != null && !online.IsBusy && !online.IsClosing && !online.InRoom;
+
+        private async void Conectar(bool crear)
+        {
+            if (!Disponible) return;
+            string nombre = InputFieldUser.text.Trim();
+            string codigo = InputFieldCode.text.Trim().ToUpperInvariant();
+            if (nombre.Length == 0) { MostrarError("Escribe tu nombre."); return; }
+            if (!crear && !Local && codigo.Length == 0) { MostrarError("Introduce el código de sala."); return; }
+            try
+            {
+#if !UNITY_WEBGL || UNITY_EDITOR
+                if (Local)
+                {
+                    if (crear) await online.CreateLocalRoom(nombre);
+                    else await online.JoinLocalRoom(nombre);
+                    return;
+                }
+#endif
+                if (crear) await online.CreateRoom(nombre);
+                else await online.JoinRoom(codigo, nombre);
+            }
+            catch (Exception ex)
+            {
+                if (this != null && enlazado) { Actualizar(); MostrarError(ex.Message); }
+            }
+        }
+
+        private void AlEditar(string value)
+        {
+            if (Disponible && playersInfo != null) playersInfo.text = infoOriginal;
+        }
+
+        private void MostrarError(string mensaje)
+        {
+            if (playersInfo != null && online != null && !online.InRoom)
+            {
+                playersInfo.richText = false;
+                playersInfo.text = mensaje;
+            }
+            else Debug.LogWarning(mensaje, this);
+        }
+
+        private void AlCambiarEstado(RoomSnapshot estado) => Actualizar();
+
+        private static void Mostrar(GameObject panel, bool visible)
+        {
+            if (panel != null && panel.activeSelf != visible) panel.SetActive(visible);
+        }
+
+        public void IniciarRondaAleatoria()
+        {
+            if (online == null || !online.IsHost || banco.Count == 0) return;
+            var estado = online.CurrentState;
+            if (estado == null || estado.Players.Length < 2 ||
+                (estado.Phase != RoundPhase.Lobby && estado.Phase != RoundPhase.Results)) return;
+            int total = banco.Count;
+            bool excluir = total > 1 && ultimaPregunta >= 0 && ultimaPregunta < total;
+            int indice = UnityEngine.Random.Range(0, excluir ? total - 1 : total);
+            if (excluir && indice >= ultimaPregunta) indice++;
+            var elegida = banco.Get(indice);
+            string titulo = elegida.Text.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ').Trim();
+            if (online.StartRound(new RoundQuestion(titulo, elegida.Low, elegida.High)))
+                ultimaPregunta = indice;
+        }
+
+        // For manually wired Canvas buttons. Gameplay stays active through Results.
+        public void VolverAlLobby()
+        {
+            if (online != null && online.IsHost) online.ReturnToLobby();
+        }
+
+        public void SalirDeSala()
+        {
+            if (online != null) online.LeaveRoom();
+        }
+
+        private static bool SoyAutor(RoomSnapshot s) => s.ActivePlayerId == s.LocalPlayerId;
+        private bool Valida() => HostRoom.TryText(entrada.text,96,false,out _);
+
+        private void EditarRespuesta(string valor)
+        {
+            var s = online.CurrentState;
+            if (s != null && s.CanPlace) accion.interactable = Valida();
+        }
+
+        private void Accion()
+        {
+            var s = online.CurrentState;
+            if (s == null || !accion.interactable) return;
+            switch (s.Phase)
+            {
+                case RoundPhase.WaitingForPlacement:
+                    if (!s.CanPlace || !Valida()) return;
+                    borrador = entrada.text.Trim();
+                    online.RequestPlaceCard();
+                    break;
+                case RoundPhase.WritingAnswer:
+                    if (SoyAutor(s)) online.CancelPlacement();
+                    break;
+                case RoundPhase.Voting:
+                    if (elegido>=0 && s.OwnVote<0) online.VotePosition(elegido);
+                    break;
+                case RoundPhase.ReadyToReveal:
+                    if (s.IsHost) online.RevealCards();
+                    break;
+                case RoundPhase.Results:
+                    IniciarRondaAleatoria();
+                    break;
+            }
+        }
+
+        private void Elegir(int posicion)
+        {
+            if (!enlazado) return;
+            var s = online.CurrentState;
+            if (s == null) return;
+            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s))
+                online.SubmitAnswer(HostRoom.Proposal(posicion,borrador));
+            else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 &&
+                     Array.IndexOf(s.AvailablePositions,posicion)>=0)
+            {
+                elegido = posicion;
+                Actualizar();
+            }
+        }
+
+        private void Boton(string texto, bool activo)
+        {
+            etiqueta.text = texto;
+            accion.interactable = activo;
+        }
+
+        private void Actualizar()
+        {
+            if (!enlazado || online == null) return;
+            var s = online.CurrentState;
+            bool lobby = s != null && s.Phase == RoundPhase.Lobby;
+            Mostrar(MainMenu,s==null);
+            Mostrar(Background,fondoActivo);
+            Mostrar(Lobby,lobby);
+            Mostrar(Gameplay,s!=null && !lobby);
+            if (s==null || lobby)
+            {
+                nivel = etapa = elegido = -1;
+                if (lobby)
+                {
+                    people.text = "Personas: " + s.Players.Length + " / 12";
+                    Code.text = online.IsLocalRoom ? "Sala local" : "Código de la sala: " + online.RoomCode;
+                    comenzar.interactable = s.IsHost && s.Players.Length>=2 && !online.IsBusy;
+                }
+                else
+                {
+                    InputFieldUser.interactable = Create.interactable = Join.interactable = Disponible;
+                    InputFieldCode.interactable = Disponible && !Local;
+                    if (playersInfo != null)
+                        playersInfo.text = online.IsBusy ? "Conectando…" : online.IsClosing ? "Cerrando sala…" :
+                            string.IsNullOrEmpty(online.LastError) ? infoOriginal : online.LastError;
+                }
+                return;
+            }
+            if (nivel!=s.Round)
+            {
+                nivel=s.Round;
+                borrador="";
+                entrada.SetTextWithoutNotify("");
+            }
+            if (etapa!=s.Stage) { etapa=s.Stage; elegido=-1; }
+            bool votando=s.Phase==RoundPhase.Voting;
+            bool colocando=s.Phase==RoundPhase.WritingAnswer;
+            bool libre=s.Phase==RoundPhase.WaitingForPlacement;
+            bool autor=SoyAutor(s);
+            bool votar=votando && s.OwnVote<0;
+            Title.text="Nivel "+s.Round;
+            Question.text=s.Question.Text.Replace(" Tu número", "\n\nTu número");
+            Posibilidad0.text="0 · "+s.Question.Low;
+            Posibilidad100.text="100 · "+s.Question.High;
+            NUMBER.text=s.OwnNumber.ToString();
+            Mostrar(ToType,libre && s.CanPlace);
+            Mostrar(ToVote,!libre || !s.CanPlace);
+            entrada.interactable=libre && s.CanPlace;
+            Mostrar(peopleWhoVoted.gameObject,votando);
+            peopleWhoVoted.text=votando ? $"{s.VotesReceived} de {s.VotesNeeded} votos" : "";
+            CardsBoard.Pintar(s,(colocando && autor) || votar,votando ? (votar ? elegido : s.OwnVote) : -1);
+            Autor.text="";
+            switch (s.Phase)
+            {
+                case RoundPhase.WaitingForPlacement:
+                    Answer.text="Tu carta ya está en la mesa";
+                    Boton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && Valida());
+                    break;
+                case RoundPhase.WritingAnswer:
+                    Answer.text=autor ? borrador : s.ActivePlayerName+" está eligiendo posición";
+                    Autor.text=autor ? "Pulsa un + para publicar y votar" : "";
+                    Boton(autor ? "Cancelar" : "Publicar respuesta",autor);
+                    break;
+                case RoundPhase.Voting:
+                    Answer.text=s.PendingAnswer;
+                    Autor.text="Por "+s.ActivePlayerName;
+                    if (s.IsRunoff) Title.text+=" · Desempate";
+                    Boton("Confirmar voto",votar && elegido>=0);
+                    break;
+                case RoundPhase.ReadyToReveal:
+                    Answer.text="Todas las cartas colocadas";
+                    Boton("Revelar cartas",s.IsHost);
+                    break;
+                case RoundPhase.Results:
+                    Answer.text=s.RoundWon ? "¡Orden correcto!" : "Hay cartas fuera de orden";
+                    Boton("Siguiente ronda",s.IsHost);
+                    break;
+            }
         }
     }
 }
