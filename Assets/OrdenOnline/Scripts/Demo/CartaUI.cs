@@ -6,19 +6,24 @@ namespace OrdenOnline
 {
     public sealed class CartaUI : MonoBehaviour
     {
-        [SerializeField, InspectorName("Interrogacion")] private Image interrogacion;
-        [SerializeField, InspectorName("Answer")] private TextMeshProUGUI answer;
-        [SerializeField, InspectorName("Autor")] private TextMeshProUGUI autor;
-        [SerializeField, InspectorName("Number")] private TextMeshProUGUI number;
-        public bool Configurada => interrogacion != null && answer != null && autor != null;
+        [SerializeField, InspectorName("interrogacion")] private TMP_Text interrogacion;
+        [SerializeField, InspectorName("Answer")] private TMP_Text Answer;
+        [SerializeField, InspectorName("autor")] private TMP_Text autor;
+        [SerializeField, InspectorName("Fondo de la carta")] private Image fondo;
+        public bool Configurada => interrogacion != null && Answer != null && autor != null;
+
+        public void Pintar(CardView carta, bool revelar, Color color)
+        {
+            Pintar(carta, revelar);
+            if (fondo != null) fondo.color = color;
+        }
 
         public void Pintar(CardView carta, bool revelar)
         {
-            answer.richText = autor.richText = false;
-            answer.text = carta.Answer;
+            Answer.richText = autor.richText = false;
+            Answer.text = carta.Answer;
             autor.text = carta.PlayerName;
-            interrogacion.enabled = revelar ? false : true;
-            number.text = revelar ? carta.Number.ToString() : "";
+            interrogacion.text = revelar ? carta.Number.ToString() : "?";
         }
     }
 }

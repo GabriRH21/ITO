@@ -69,8 +69,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5c0a6c9456d18554182850eb9d944030, type: 2}
-  m_sharedMaterial: {fileID: 990513679626612878, guid: 5c0a6c9456d18554182850eb9d944030, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 79d47f0e17874264f879d0672a24d699, type: 2}
+  m_sharedMaterial: {fileID: 5071874225780701664, guid: 79d47f0e17874264f879d0672a24d699, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -230,10 +230,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecdcd5d68cd07ba45a27e2b9d7239b79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interrogacion: {fileID: 730402098584334989}
-  answer: {fileID: 7717816989523245589}
+  interrogacion: {fileID: 1174353041300798496}
+  Answer: {fileID: 7717816989523245589}
   autor: {fileID: 1350829025232067474}
-  number: {fileID: 1174353041300798496}
+  fondo: {fileID: 8617267775237299880}
 --- !u!1 &5303997206003536441
 GameObject:
   m_ObjectHideFlags: 0
@@ -304,7 +304,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0b5003a09c6301746ab9534d2fed2bd3, type: 2}
-  m_sharedMaterial: {fileID: 713533229724355729, guid: 0b5003a09c6301746ab9534d2fed2bd3, type: 2}
+  m_sharedMaterial: {fileID: -7492572020000261598, guid: 0b5003a09c6301746ab9534d2fed2bd3, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -441,8 +441,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 5c0a6c9456d18554182850eb9d944030, type: 2}
-  m_sharedMaterial: {fileID: 990513679626612878, guid: 5c0a6c9456d18554182850eb9d944030, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 9a641ff3b29f390459012f30a852993a, type: 2}
+  m_sharedMaterial: {fileID: 2743315699459640216, guid: 9a641ff3b29f390459012f30a852993a, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
