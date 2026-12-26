@@ -1,0 +1,1230 @@
+fileFormatVersion: 2
+guid: 9007770434540c545aa43ecc42211f6a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 595021996529243560
+    second: Atlas de sprites de ajustes_0
+  - first:
+      213: -4359264254027487703
+    second: Atlas de sprites de ajustes_1
+  - first:
+      213: -4651876791607099686
+    second: Atlas de sprites de ajustes_2
+  - first:
+      213: -4272314511816452241
+    second: Atlas de sprites de ajustes_3
+  - first:
+      213: -5811712562187614705
+    second: Atlas de sprites de ajustes_4
+  - first:
+      213: -610331486874561553
+    second: Atlas de sprites de ajustes_5
+  - first:
+      213: 6313556243761207053
+    second: Atlas de sprites de ajustes_6
+  - first:
+      213: -2835820001588634599
+    second: Atlas de sprites de ajustes_7
+  - first:
+      213: -4349105227112587126
+    second: Atlas de sprites de ajustes_8
+  - first:
+      213: 6552370356596003934
+    second: Atlas de sprites de ajustes_9
+  - first:
+      213: -1357441394848074093
+    second: Atlas de sprites de ajustes_10
+  - first:
+      213: 3061399654969694837
+    second: Atlas de sprites de ajustes_11
+  - first:
+      213: -6125405772077700133
+    second: Atlas de sprites de ajustes_12
+  - first:
+      213: -1691587072189993613
+    second: Atlas de sprites de ajustes_13
+  - first:
+      213: 6797386280633084434
+    second: Atlas de sprites de ajustes_14
+  - first:
+      213: 7630268156638894742
+    second: Atlas de sprites de ajustes_15
+  - first:
+      213: -1338216901859636327
+    second: Atlas de sprites de ajustes_16
+  - first:
+      213: -812340613171425895
+    second: Atlas de sprites de ajustes_17
+  - first:
+      213: -3355196562882158665
+    second: Atlas de sprites de ajustes_18
+  - first:
+      213: 290765957890813955
+    second: Atlas de sprites de ajustes_19
+  - first:
+      213: 8669542863656805571
+    second: Atlas de sprites de ajustes_20
+  - first:
+      213: 8283932798017808670
+    second: Atlas de sprites de ajustes_21
+  - first:
+      213: -3256735290327434944
+    second: Atlas de sprites de ajustes_22
+  - first:
+      213: -3725405961102596628
+    second: Atlas de sprites de ajustes_23
+  - first:
+      213: 4631618963532362817
+    second: Atlas de sprites de ajustes_24
+  - first:
+      213: -5064400313147948626
+    second: Atlas de sprites de ajustes_25
+  - first:
+      213: 7048027344147016935
+    second: Atlas de sprites de ajustes_26
+  - first:
+      213: -5865108059545048898
+    second: Atlas de sprites de ajustes_27
+  - first:
+      213: 8127144871198944882
+    second: Atlas de sprites de ajustes_28
+  - first:
+      213: 6998469124037106704
+    second: Atlas de sprites de ajustes_29
+  - first:
+      213: -8149439895313341451
+    second: Atlas de sprites de ajustes_30
+  - first:
+      213: -19935609627379245
+    second: Atlas de sprites de ajustes_31
+  - first:
+      213: 1092464441899226162
+    second: Atlas de sprites de ajustes_32
+  - first:
+      213: -4258611303494152943
+    second: Atlas de sprites de ajustes_33
+  - first:
+      213: 8075115209804199582
+    second: Atlas de sprites de ajustes_34
+  - first:
+      213: 7558956547288963986
+    second: Atlas de sprites de ajustes_35
+  - first:
+      213: -5539222908928659266
+    second: Atlas de sprites de ajustes_36
+  - first:
+      213: 6456520629168002989
+    second: Atlas de sprites de ajustes_37
+  - first:
+      213: 5979921210274201881
+    second: Atlas de sprites de ajustes_38
+  - first:
+      213: 5073679253582410433
+    second: Atlas de sprites de ajustes_39
+  - first:
+      213: 6149438954055131709
+    second: Atlas de sprites de ajustes_40
+  - first:
+      213: -4163263038567796939
+    second: Atlas de sprites de ajustes_41
+  - first:
+      213: -6255489446980581083
+    second: Atlas de sprites de ajustes_42
+  - first:
+      213: -8397574910078275661
+    second: Atlas de sprites de ajustes_43
+  - first:
+      213: -3836055868959638737
+    second: Atlas de sprites de ajustes_44
+  - first:
+      213: 3511314965909090250
+    second: Atlas de sprites de ajustes_45
+  - first:
+      213: -293194188392508265
+    second: Atlas de sprites de ajustes_46
+  - first:
+      213: -918385389322459481
+    second: Atlas de sprites de ajustes_47
+  - first:
+      213: 1936369416666409435
+    second: Atlas de sprites de ajustes_48
+  - first:
+      213: 1970107508246721019
+    second: Atlas de sprites de ajustes_49
+  - first:
+      213: -8372181812063860246
+    second: Atlas de sprites de ajustes_50
+  - first:
+      213: -1038979439083070619
+    second: Atlas de sprites de ajustes_51
+  - first:
+      213: 4429406542929470528
+    second: Atlas de sprites de ajustes_52
+  - first:
+      213: 7575148668096903213
+    second: Atlas de sprites de ajustes_53
+  - first:
+      213: 4594956492644432358
+    second: Atlas de sprites de ajustes_54
+  - first:
+      213: -7206416138487230742
+    second: Atlas de sprites de ajustes_55
+  - first:
+      213: -2965767525744911697
+    second: Atlas de sprites de ajustes_56
+  - first:
+      213: 1085135157334827363
+    second: Atlas de sprites de ajustes_57
+  - first:
+      213: -343154066372379626
+    second: Atlas de sprites de ajustes_58
+  - first:
+      213: 6258334106328507821
+    second: Atlas de sprites de ajustes_59
+  - first:
+      213: 2415970887655542126
+    second: Atlas de sprites de ajustes_60
+  - first:
+      213: -9134984239562429572
+    second: Atlas de sprites de ajustes_61
+  - first:
+      213: -5975131432741338841
+    second: Atlas de sprites de ajustes_62
+  - first:
+      213: 6889713814240869827
+    second: Atlas de sprites de ajustes_63
+  - first:
+      213: -8153774061935846322
+    second: Atlas de sprites de ajustes_64
+  - first:
+      213: -5375732972878772792
+    second: Atlas de sprites de ajustes_65
+  - first:
+      213: 5748907659665022298
+    second: Atlas de sprites de ajustes_66
+  - first:
+      213: 6230586686520130828
+    second: Atlas de sprites de ajustes_67
+  - first:
+      213: -8819457635165583464
+    second: Atlas de sprites de ajustes_68
+  - first:
+      213: 7973754971446641968
+    second: Atlas de sprites de ajustes_69
+  - first:
+      213: -2041949933205542417
+    second: Atlas de sprites de ajustes_70
+  - first:
+      213: -3100431664531404611
+    second: Atlas de sprites de ajustes_71
+  - first:
+      213: -5974343110294874066
+    second: Atlas de sprites de ajustes_72
+  - first:
+      213: -2626359305217530433
+    second: Atlas de sprites de ajustes_73
+  - first:
+      213: 704985636569726813
+    second: Atlas de sprites de ajustes_74
+  - first:
+      213: -896237761816193509
+    second: Atlas de sprites de ajustes_75
+  - first:
+      213: 3018500029436991761
+    second: Atlas de sprites de ajustes_76
+  - first:
+      213: 5029832441865443920
+    second: Atlas de sprites de ajustes_77
+  - first:
+      213: -5249813657451886782
+    second: Atlas de sprites de ajustes_78
+  - first:
+      213: 7383409436986443534
+    second: Atlas de sprites de ajustes_79
+  - first:
+      213: 6503959102845268313
+    second: Atlas de sprites de ajustes_80
+  - first:
+      213: 7347107737736959420
+    second: Atlas de sprites de ajustes_81
+  - first:
+      213: -1239193629122494680
+    second: Atlas de sprites de ajustes_82
+  - first:
+      213: 7373895417345832350
+    second: Atlas de sprites de ajustes_83
+  - first:
+      213: -7088049021359732111
+    second: Atlas de sprites de ajustes_84
+  - first:
+      213: 1685998179882748084
+    second: Atlas de sprites de ajustes_85
+  - first:
+      213: -7851232241805356843
+    second: Atlas de sprites de ajustes_86
+  - first:
+      213: 5699782652224488012
+    second: Atlas de sprites de ajustes_87
+  - first:
+      213: -7108164032475037496
+    second: Atlas de sprites de ajustes_88
+  - first:
+      213: 3153454651994660244
+    second: Atlas de sprites de ajustes_89
+  - first:
+      213: 8071165156687497653
+    second: Atlas de sprites de ajustes_90
+  - first:
+      213: -8209662079316244159
+    second: Atlas de sprites de ajustes_91
+  - first:
+      213: 3580125902836583453
+    second: Atlas de sprites de ajustes_92
+  - first:
+      213: -8937330084570625176
+    second: Atlas de sprites de ajustes_93
+  - first:
+      213: -2170575431461219986
+    second: Atlas de sprites de ajustes_94
+  - first:
+      213: 8460497377407349400
+    second: Atlas de sprites de ajustes_95
+  - first:
+      213: 4829205806335087866
+    second: Atlas de sprites de ajustes_96
+  - first:
+      213: 402704434545466366
+    second: Atlas de sprites de ajustes_97
+  - first:
+      213: 6003439724364785081
+    second: Atlas de sprites de ajustes_98
+  - first:
+      213: 8594077407800398736
+    second: Atlas de sprites de ajustes_99
+  - first:
+      213: -4018772475350777995
+    second: Atlas de sprites de ajustes_100
+  - first:
+      213: 6670533103576034008
+    second: Atlas de sprites de ajustes_101
+  - first:
+      213: -1117505088217191988
+    second: Atlas de sprites de ajustes_102
+  - first:
+      213: -3567647556962645848
+    second: Atlas de sprites de ajustes_103
+  - first:
+      213: -7415341071430378685
+    second: Atlas de sprites de ajustes_104
+  - first:
+      213: 6289827210151163140
+    second: Atlas de sprites de ajustes_105
+  - first:
+      213: 4710639880876494689
+    second: Atlas de sprites de ajustes_106
+  - first:
+      213: 4881090651329394831
+    second: Atlas de sprites de ajustes_107
+  - first:
+      213: -4099451195388147067
+    second: Atlas de sprites de ajustes_108
+  - first:
+      213: 6209018075725374026
+    second: Atlas de sprites de ajustes_109
+  - first:
+      213: -7695240809223419181
+    second: Atlas de sprites de ajustes_110
+  - first:
+      213: -2367258489111988033
+    second: Atlas de sprites de ajustes_111
+  - first:
+      213: 5423727355613645676
+    second: Atlas de sprites de ajustes_112
+  - first:
+      213: -155521660852664115
+    second: Atlas de sprites de ajustes_113
+  - first:
+      213: 7979243132214409154
+    second: Atlas de sprites de ajustes_114
+  - first:
+      213: 1669583655388523113
+    second: Atlas de sprites de ajustes_115
+  - first:
+      213: -2729867728002510838
+    second: Atlas de sprites de ajustes_116
+  - first:
+      213: 8094888010917042748
+    second: Atlas de sprites de ajustes_117
+  - first:
+      213: -5484872846467768020
+    second: Atlas de sprites de ajustes_118
+  - first:
+      213: -4291609046747017770
+    second: Atlas de sprites de ajustes_119
+  - first:
+      213: -905505577004141087
+    second: Atlas de sprites de ajustes_120
+  - first:
+      213: -5627184602556720576
+    second: Atlas de sprites de ajustes_121
+  - first:
+      213: -6149333366572228510
+    second: Atlas de sprites de ajustes_122
+  - first:
+      213: 3230809203435506365
+    second: Atlas de sprites de ajustes_123
+  - first:
+      213: -2729323903886187226
+    second: Atlas de sprites de ajustes_124
+  - first:
+      213: -5512385526817712409
+    second: Atlas de sprites de ajustes_125
+  - first:
+      213: 3835918080706055367
+    second: Atlas de sprites de ajustes_126
+  - first:
+      213: -2305270575434428780
+    second: Atlas de sprites de ajustes_127
+  - first:
+      213: -1436311071457019242
+    second: Atlas de sprites de ajustes_128
+  - first:
+      213: 6398709067592307365
+    second: Atlas de sprites de ajustes_129
+  - first:
+      213: 8769648532659365027
+    second: Atlas de sprites de ajustes_130
+  - first:
+      213: 2432006329977225169
+    second: Atlas de sprites de ajustes_131
+  - first:
+      213: -2171942172547376975
+    second: Atlas de sprites de ajustes_132
+  - first:
+      213: -1816405824281437552
+    second: Atlas de sprites de ajustes_133
+  - first:
+      213: -3460014149818648550
+    second: Atlas de sprites de ajustes_134
+  - first:
+      213: -5921907003073319886
+    second: Atlas de sprites de ajustes_135
+  - first:
+      213: -8585057691357702946
+    second: Atlas de sprites de ajustes_136
+  - first:
+      213: 4027260907638606994
+    second: Atlas de sprites de ajustes_137
+  - first:
+      213: 2232949613385694836
+    second: Atlas de sprites de ajustes_138
+  - first:
+      213: -5610022109193622420
+    second: Atlas de sprites de ajustes_139
+  - first:
+      213: 5552825477231893332
+    second: Atlas de sprites de ajustes_140
+  - first:
+      213: 6370921131186953096
+    second: Atlas de sprites de ajustes_141
+  - first:
+      213: -878680925569676613
+    second: Atlas de sprites de ajustes_142
+  - first:
+      213: -6280525658748364595
+    second: Atlas de sprites de ajustes_143
+  - first:
+      213: -3563480834117278635
+    second: Atlas de sprites de ajustes_144
+  - first:
+      213: -5738352233297758271
+    second: Atlas de sprites de ajustes_145
+  - first:
+      213: -956348781672579270
+    second: Atlas de sprites de ajustes_146
+  - first:
+      213: -3205897323267576016
+    second: Atlas de sprites de ajustes_147
+  - first:
+      213: 7726917726371638378
+    second: Atlas de sprites de ajustes_148
+  - first:
+      213: 8349952734682840165
+    second: Atlas de sprites de ajustes_149
+  - first:
+      213: -2340585614148398239
+    second: Atlas de sprites de ajustes_150
+  - first:
+      213: -2419857815888350003
+    second: Atlas de sprites de ajustes_151
+  - first:
+      213: 2303187060723544177
+    second: Atlas de sprites de ajustes_152
+  - first:
+      213: 5175983802194392487
+    second: Atlas de sprites de ajustes_153
+  - first:
+      213: 3290448252924942959
+    second: Atlas de sprites de ajustes_154
+  - first:
+      213: 4294863186196297377
+    second: Atlas de sprites de ajustes_155
+  - first:
+      213: -7066396120381924546
+    second: Atlas de sprites de ajustes_156
+  - first:
+      213: 3135564442042825169
+    second: Atlas de sprites de ajustes_157
+  - first:
+      213: -7244110759863548572
+    second: Atlas de sprites de ajustes_158
+  - first:
+      213: 9034186463498073689
+    second: Atlas de sprites de ajustes_159
+  - first:
+      213: -7511422588908730768
+    second: Atlas de sprites de ajustes_160
+  - first:
+      213: -3099773383422940277
+    second: Atlas de sprites de ajustes_161
+  - first:
+      213: 1799062509353239894
+    second: Atlas de sprites de ajustes_162
+  - first:
+      213: -6137588151024962851
+    second: Atlas de sprites de ajustes_163
+  - first:
+      213: -3630357763930726728
+    second: Atlas de sprites de ajustes_164
+  - first:
+      213: 1175474844369420905
+    second: Atlas de sprites de ajustes_165
+  - first:
+      213: -7571452470874830481
+    second: Atlas de sprites de ajustes_166
+  - first:
+      213: 741580602712696340
+    second: Atlas de sprites de ajustes_167
+  - first:
+      213: 150849958159441899
+    second: Atlas de sprites de ajustes_168
+  - first:
+      213: 4876183685704771832
+    second: Atlas de sprites de ajustes_169
+  - first:
+      213: -8490106734139605690
+    second: Atlas de sprites de ajustes_170
+  - first:
+      213: -5894849579098249207
+    second: Atlas de sprites de ajustes_171
+  - first:
+      213: 407690348601998549
+    second: Atlas de sprites de ajustes_172
+  - first:
+      213: 5708544884114359868
+    second: Atlas de sprites de ajustes_173
+  - first:
+      213: -7496277910246150186
+    second: Atlas de sprites de ajustes_174
+  - first:
+      213: -8008328826858429946
+    second: Atlas de sprites de ajustes_175
+  - first:
+      213: 676051500526800970
+    second: Atlas de sprites de ajustes_176
+  - first:
+      213: 5275725713544398792
+    second: Atlas de sprites de ajustes_177
+  - first:
+      213: 4147275464242902955
+    second: Atlas de sprites de ajustes_178
+  - first:
+      213: 3605405400562650670
+    second: Atlas de sprites de ajustes_179
+  - first:
+      213: -3731933079662119319
+    second: Atlas de sprites de ajustes_180
+  - first:
+      213: -6516043594993322498
+    second: Atlas de sprites de ajustes_181
+  - first:
+      213: -5040278648131526517
+    second: Atlas de sprites de ajustes_182
+  - first:
+      213: 8217548298413175016
+    second: Atlas de sprites de ajustes_183
+  - first:
+      213: 454895248706521836
+    second: Atlas de sprites de ajustes_184
+  - first:
+      213: -7217103441331965421
+    second: Atlas de sprites de ajustes_185
+  - first:
+      213: 8168210291945116568
+    second: Atlas de sprites de ajustes_186
+  - first:
+      213: -1985598856267185343
+    second: Atlas de sprites de ajustes_187
+  - first:
+      213: -4654892430105651116
+    second: Atlas de sprites de ajustes_188
+  - first:
+      213: -9005415771125377745
+    second: Atlas de sprites de ajustes_189
+  - first:
+      213: -6544898227482744176
+    second: Atlas de sprites de ajustes_190
+  - first:
+      213: -504500511825009039
+    second: Atlas de sprites de ajustes_191
+  - first:
+      213: -4739129308722316942
+    second: Atlas de sprites de ajustes_192
+  - first:
+      213: -3569631874344194229
+    second: Atlas de sprites de ajustes_193
+  - first:
+      213: -3605792708288912653
+    second: Atlas de sprites de ajustes_194
+  - first:
+      213: 7290713359642788793
+    second: Atlas de sprites de ajustes_195
+  - first:
+      213: -2859444874433182815
+    second: Atlas de sprites de ajustes_196
+  - first:
+      213: -3690281521077456596
+    second: Atlas de sprites de ajustes_197
+  - first:
+      213: 5136427676741033473
+    second: Atlas de sprites de ajustes_198
+  - first:
+      213: -1532494640919825641
+    second: Atlas de sprites de ajustes_199
+  - first:
+      213: -383218358720982496
+    second: Atlas de sprites de ajustes_200
+  - first:
+      213: 6557509726468573459
+    second: Atlas de sprites de ajustes_201
+  - first:
+      213: -5516590322226111431
+    second: Atlas de sprites de ajustes_202
+  - first:
+      213: -5751549778283033273
+    second: Atlas de sprites de ajustes_203
+  - first:
+      213: -2458113439088082280
+    second: Atlas de sprites de ajustes_204
+  - first:
+      213: 399865643220394654
+    second: Atlas de sprites de ajustes_205
+  - first:
+      213: 2875943130176269909
+    second: Atlas de sprites de ajustes_206
+  - first:
+      213: 7849293755574007673
+    second: Atlas de sprites de ajustes_207
+  - first:
+      213: -1031047521013252976
+    second: Atlas de sprites de ajustes_208
+  - first:
+      213: -3054576426323112589
+    second: Atlas de sprites de ajustes_209
+  - first:
+      213: -2980532726986262993
+    second: Atlas de sprites de ajustes_210
+  - first:
+      213: -785166640098305864
+    second: Atlas de sprites de ajustes_211
+  - first:
+      213: 3609674919114176845
+    second: Atlas de sprites de ajustes_212
+  - first:
+      213: 2459528646638220754
+    second: Atlas de sprites de ajustes_213
+  - first:
+      213: 917241667629407575
+    second: Atlas de sprites de ajustes_214
+  - first:
+      213: -6444572588745515424
+    second: Atlas de sprites de ajustes_215
+  - first:
+      213: -3541123747391137557
+    second: Atlas de sprites de ajustes_216
+  - first:
+      213: 310356308718036409
+    second: Atlas de sprites de ajustes_217
+  - first:
+      213: -5412356010177461514
+    second: Atlas de sprites de ajustes_218
+  - first:
+      213: 5053630579839970685
+    second: Atlas de sprites de ajustes_219
+  - first:
+      213: -2076313461901905975
+    second: Atlas de sprites de ajustes_220
+  - first:
+      213: -1654349935709095295
+    second: Atlas de sprites de ajustes_221
+  - first:
+      213: -350076856395492133
+    second: Atlas de sprites de ajustes_222
+  - first:
+      213: -5526908978338810763
+    second: Atlas de sprites de ajustes_223
+  - first:
+      213: 3792381964995288308
+    second: Atlas de sprites de ajustes_224
+  - first:
+      213: -4813803388154568193
+    second: Atlas de sprites de ajustes_225
+  - first:
+      213: 1039791080500632784
+    second: Atlas de sprites de ajustes_226
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 963
+        width: 236
+        height: 239
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a55ba07a51f14800800000000000000
+      internalID: 595021996529243560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_1
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 1001
+        width: 167
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92622a0e148c083c0800000000000000
+      internalID: -4359264254027487703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_2
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 978
+        width: 217
+        height: 208
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adeff5964b6317fb0800000000000000
+      internalID: -4651876791607099686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_8
+      rect:
+        serializedVersion: 2
+        x: 976
+        y: 989
+        width: 232
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a80e827a6dfd4a3c0800000000000000
+      internalID: -4349105227112587126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_58
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 695
+        width: 228
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cb4aad13fdc3bf0800000000000000
+      internalID: -343154066372379626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_62
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 802
+        width: 70
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7218e299e91141da0800000000000000
+      internalID: -5975131432741338841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_63
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 801
+        width: 70
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cdbde5f53e2d9f50800000000000000
+      internalID: 6889713814240869827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_64
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 675
+        width: 225
+        height: 194
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c1583f0b9f7de80800000000000000
+      internalID: -8153774061935846322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_66
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 673
+        width: 202
+        height: 198
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d1bd4be0938cf40800000000000000
+      internalID: 5748907659665022298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_76
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 675
+        width: 72
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1191919b8cdd3e920800000000000000
+      internalID: 3018500029436991761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_78
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 675
+        width: 70
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24706921b4ae427b0800000000000000
+      internalID: -5249813657451886782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_124
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 380
+        width: 178
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625a1e7be5e7f1ad0800000000000000
+      internalID: -2729323903886187226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_127
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 396
+        width: 255
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e021020a80200e0800000000000000
+      internalID: -2305270575434428780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_133
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 395
+        width: 245
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a11cbc684dac6e0800000000000000
+      internalID: -1816405824281437552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_134
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 382
+        width: 178
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a18fb32767f8bffc0800000000000000
+      internalID: -3460014149818648550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_179
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 29
+        width: 257
+        height: 254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ecfcb0c19f80230800000000000000
+      internalID: 3605405400562650670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_192
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 134
+        width: 255
+        height: 42
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279b6f0b00b3b3eb0800000000000000
+      internalID: -4739129308722316942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_208
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 103
+        width: 144
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c357b0ebbf0b1f0800000000000000
+      internalID: -1031047521013252976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Atlas de sprites de ajustes_219
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 134
+        width: 285
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7da961bc3a122640800000000000000
+      internalID: 5053630579839970685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 27654e31e5cc9e94494ca3888558f0bb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Atlas de sprites de ajustes_3: -566784942
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

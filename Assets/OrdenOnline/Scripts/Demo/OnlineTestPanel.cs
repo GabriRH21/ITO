@@ -115,7 +115,7 @@ namespace OrdenOnline
             accion.onClick.AddListener(Accion);
             entrada.characterLimit = 96;
             entrada.onValueChanged.AddListener(EditarRespuesta);
-            CardsBoard.Elegido += Elegir;
+            CardsBoard.Selected += ChoosePlace;
             if (ajustesPartida != null) ajustesPartida.onClick.AddListener(AbrirAjustes);
             Answer.richText = Autor.richText = false;
             online.OnError += MostrarError;
@@ -131,7 +131,7 @@ namespace OrdenOnline
             if (comenzar != null) comenzar.onClick.RemoveListener(IniciarRondaAleatoria);
             if (accion != null) accion.onClick.RemoveListener(Accion);
             if (entrada != null) entrada.onValueChanged.RemoveListener(EditarRespuesta);
-            if (CardsBoard != null) CardsBoard.Elegido -= Elegir;
+            if (CardsBoard != null) CardsBoard.Selected -= ChoosePlace;
             if (ajustesPartida != null) ajustesPartida.onClick.RemoveListener(AbrirAjustes);
             if (Create != null) Create.onClick.RemoveListener(Crear);
             if (Join != null) Join.onClick.RemoveListener(Unirse);
@@ -264,16 +264,14 @@ namespace OrdenOnline
             }
         }
 
-        private void Elegir(int posicion)
-        {
+        private void ChoosePlace(int posicion) {
             if (!enlazado) return;
             var s = online.CurrentState;
             if (s == null) return;
-            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s))
+            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s)) {
                 online.SubmitAnswer(HostRoom.Proposal(posicion,borrador));
-            else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 &&
-                     Array.IndexOf(s.AvailablePositions,posicion)>=0)
-            {
+            }
+            else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 && Array.IndexOf(s.AvailablePositions,posicion)>=0) {
                 elegido = posicion;
                 Actualizar();
             }

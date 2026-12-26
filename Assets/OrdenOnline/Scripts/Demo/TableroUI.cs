@@ -7,58 +7,53 @@ namespace OrdenOnline
 {
     public sealed class TableroUI : MonoBehaviour
     {
-        [SerializeField, InspectorName("0Card")] private GameObject cero;
-        [SerializeField, InspectorName("AddCardButton")] private Button inicial;
-        [SerializeField, InspectorName("Card (prefab)")] private CartaUI cartaPrefab;
-        [SerializeField, InspectorName("AddCardButton (prefab)")] private Button masPrefab;
+        [SerializeField, InspectorName("0Card")] private GameObject zero;
+        [SerializeField, InspectorName("AddCardButton")] private Button initial;
+        [SerializeField, InspectorName("Card (prefab)")] private CartaUI cardPrefab;
+        [SerializeField, InspectorName("AddCardButton (prefab)")] private Button addButtonPrefab;
         [SerializeField, InspectorName("spriteSelected")] private Sprite selectedSprite;
         [SerializeField, InspectorName("sprite notSelected")] private Sprite nonSelectedSprite;
-        [SerializeField] private Color seleccionado = new Color(.2f,.45f,1f,1f);
-        private readonly List<CartaUI> cartas = new List<CartaUI>();
-        private readonly List<Button> huecos = new List<Button>();
-        private readonly List<Color> colores = new List<Color>();
-        public event Action<int> Elegido;
+        private readonly List<CartaUI> Cards = new List<CartaUI>();
+        private readonly List<Button> Places = new List<Button>();
+        private readonly List<Color> Colors = new List<Color>();
+        public event Action<int> Selected;
 
-        public bool Configurado => cero != null && inicial != null && cartaPrefab != null &&
-            cartaPrefab.Configurada && masPrefab != null && inicial.targetGraphic != null &&
-            masPrefab.targetGraphic != null;
+        public bool Configurado => zero != null && initial != null && cardPrefab != null &&
+            cardPrefab.Configurada && addButtonPrefab != null && initial.targetGraphic != null &&
+            addButtonPrefab.targetGraphic != null;
 
-        private void Registrar(Button boton, int indice)
-        {
-            huecos.Add(boton);
-            colores.Add(boton.targetGraphic.color);
-            boton.onClick.AddListener(() => Elegido?.Invoke(indice));
+        private void Registrar(Button boton, int indice) {
+            Places.Add(boton);
+            Colors.Add(boton.targetGraphic.color);
+            boton.onClick.AddListener(() => Selected?.Invoke(indice));
         }
 
-        public void Pintar(RoomSnapshot s, bool puedeElegir, int elegido)
-        {
-            if (huecos.Count == 0) Registrar(inicial,0);
-            cero.SetActive(true);
-            cero.transform.SetSiblingIndex(0);
+        public void Pintar(RoomSnapshot s, bool puedeElegir, int elegido) {
+            if (Places.Count == 0) Registrar(initial,0);
+            zero.SetActive(true);
+            zero.transform.SetSiblingIndex(0);
             int n = s.Board.Length;
-            while (cartas.Count < n)
-            {
-                cartas.Add(Instantiate(cartaPrefab,transform,false));
-                Registrar(Instantiate(masPrefab,transform,false),huecos.Count);
+            while (Cards.Count < n) {
+                Cards.Add(Instantiate(cardPrefab,transform,false));
+                Registrar(Instantiate(addButtonPrefab,transform,false),Places.Count);
             }
             bool final = s.Phase == RoundPhase.Results;
-            for (int i=0; i<cartas.Count; i++)
+            for (int i=0; i<Cards.Count; i++)
             {
-                cartas[i].gameObject.SetActive(i<n);
+                Cards[i].gameObject.SetActive(i<n);
                 if (i<n)
                 {
-                    cartas[i].transform.SetSiblingIndex(2*i+2);
-                    cartas[i].Pintar(s.Board[i],final);
+                    Cards[i].transform.SetSiblingIndex(2*i+2);
+                    Cards[i].Pintar(s.Board[i],final);
                 }
             }
-            for (int i=0; i<huecos.Count; i++)
+            for (int i = 0; i < Places.Count; i++)
             {
-                var b = huecos[i];
+                var b = Places[i];
                 b.gameObject.SetActive(i<=n && !final && s.Phase!=RoundPhase.ReadyToReveal);
                 b.transform.SetSiblingIndex(2*i+1);
                 b.interactable = puedeElegir && (s.Phase==RoundPhase.WritingAnswer ||
                     Array.IndexOf(s.AvailablePositions,i)>=0);
-                b.targetGraphic.color = i==elegido ? seleccionado : colores[i];
                 b.gameObject.GetComponent<Image>().sprite = i == elegido ? selectedSprite : nonSelectedSprite;
             }
         }

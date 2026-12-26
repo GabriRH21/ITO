@@ -136,6 +136,10 @@ namespace OrdenOnline
             {
                 "Tienes que subir a un ring a pelear contra un personaje real.\nTu número representa la dificultad de ganarle",
                 new KeyValuePair<string, string>("Ganas sin esfuerzo", "Imposible ganar socio")
+            },
+            {
+                "Te equivocas mandando un WhatsApp y lo mandas al grupo de la familia ¿como de vergonzoso es el mensaje?",
+                new KeyValuePair<string, string>("Nada vergonzoso", "Muy vergonzoso")
             }
         };
     }
