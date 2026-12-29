@@ -1139,10 +1139,10 @@ TextureImporter:
       name: Atlas de sprites de ajustes_179
       rect:
         serializedVersion: 2
-        x: 29
-        y: 29
-        width: 257
-        height: 254
+        x: 38
+        y: 35
+        width: 239
+        height: 241
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
