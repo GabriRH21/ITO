@@ -14,7 +14,7 @@ namespace OrdenOnline
         [UnityEngine.Serialization.FormerlySerializedAs("cartaPrefab")]
         [SerializeField, InspectorName("Card (prefab)")] private CardUI cardPrefab;
         [UnityEngine.Serialization.FormerlySerializedAs("masPrefab")]
-        [SerializeField, InspectorName("AddCardButton (prefab)")] private Button slotPrefab;
+        [SerializeField, InspectorName("AddCardButton (prefab)")] private AddCardButtonUI slotPrefab;
         [UnityEngine.Serialization.FormerlySerializedAs("seleccionado")]
         [SerializeField] private Color selectedColor = new Color(.2f,.45f,1f,1f);
         [UnityEngine.Serialization.FormerlySerializedAs("lista")]
@@ -120,17 +120,32 @@ namespace OrdenOnline
 
         private readonly List<CardUI> cards = new List<CardUI>();
         private readonly List<Button> slots = new List<Button>();
-        private readonly List<Color> colors = new List<Color>();
+        private readonly List<AddCardButtonUI> slotViews = new List<AddCardButtonUI>();
         public event Action<int> Selected;
 
         public bool IsConfigured => zeroCard != null && firstSlot != null && cardPrefab != null &&
-            cardPrefab.IsConfigured && slotPrefab != null && firstSlot.targetGraphic != null &&
-            slotPrefab.targetGraphic != null;
+            cardPrefab.IsConfigured && slotPrefab != null;
 
-        private void RegisterSlot(Button button, int index)
+        // Preserve the whole slot hierarchy even if Button is on the PlusButton child.
+        private static Transform SlotRoot(Button button)
         {
+            var t = button.transform;
+            return t.name == "PlusButton" && t.parent != null ? t.parent : t;
+        }
+
+        private Button CreateSlot() {
+            var slot = Instantiate(slotPrefab, transform, false);
+            return slot.GetButton();
+        }
+
+        private void RegisterSlot(Button button, int index) {
             slots.Add(button);
-            colors.Add(button.targetGraphic.color);
+
+            var slotView = button.GetComponentInParent<AddCardButtonUI>(true);
+
+            slotView.Initialize(button);
+            slotViews.Add(slotView);
+
             button.onClick.AddListener(() => Selected?.Invoke(index));
         }
 
@@ -149,7 +164,7 @@ namespace OrdenOnline
                 var view = Instantiate(cardPrefab, transform, false);
                 view.Clicked += OpenToolbox;
                 cards.Add(view);
-                RegisterSlot(Instantiate(slotPrefab,transform,false),slots.Count);
+                RegisterSlot(CreateSlot(),slots.Count);
             }
             bool results = s.Phase == RoundPhase.Results;
             for (int i=0; i<cards.Count; i++)
@@ -162,14 +177,24 @@ namespace OrdenOnline
                     cards[i].Render(card,results,PlayerListUI.GetColor(s.Players,card.PlayerId));
                 }
             }
+            bool voting = s.Phase == RoundPhase.Voting;
+            var proposer = voting ? Array.Find(s.Players, p => p != null && p.Id == s.ActivePlayerId) : null;
+            var face = proposer != null && profiles != null ? profiles.GetFace(proposer.FaceIndex) : null;
             for (int i=0; i<slots.Count; i++)
             {
                 var b = slots[i];
-                b.gameObject.SetActive(i<=n && !results && s.Phase!=RoundPhase.ReadyToReveal);
-                b.transform.SetSiblingIndex(2*i+1);
-                b.interactable = canSelect && (s.Phase==RoundPhase.WritingAnswer ||
-                    Array.IndexOf(s.AvailablePositions,i)>=0);
-                b.image.overrideSprite = i == selectedIndex ? checkSprite : addCardSprite;
+                var view = slotViews[i];
+                bool visible = i <= n && !results && s.Phase != RoundPhase.ReadyToReveal;
+                view.gameObject.SetActive(visible);
+                if (!visible) continue;
+                view.transform.SetSiblingIndex(2*i+1);
+                bool available = voting && s.AvailablePositions != null &&
+                    Array.IndexOf(s.AvailablePositions, i) >= 0;
+                b.interactable = canSelect && (s.Phase == RoundPhase.WritingAnswer || available);
+                int count = voting && s.VotesByPosition != null && i < s.VotesByPosition.Length
+                    ? s.VotesByPosition[i] : 0;
+                view.Render(voting, available, i == selectedIndex, count,
+                    i == s.ProposedPosition ? proposer : null, face, addCardSprite, checkSprite, selectedColor);
             }
         }
     }

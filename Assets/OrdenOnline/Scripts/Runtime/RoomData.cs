@@ -64,6 +64,8 @@ namespace OrdenOnline
         public bool IsHost;
         public bool CanPlace;
         public int[] AvailablePositions = Array.Empty<int>();
+        public int ProposedPosition = -1;
+        public int[] VotesByPosition = Array.Empty<int>();
         public int VotesReceived;
         public int VotesNeeded;
         public int OwnVote = -1;

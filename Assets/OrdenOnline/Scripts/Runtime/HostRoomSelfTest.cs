@@ -44,14 +44,29 @@ namespace OrdenOnline
                     int pos=numbers.Take(i).Count(x=>x<numbers[i]);
                     Check(Act(i,ActionKind.SubmitAnswer,0,HostRoom.Proposal(pos,"A:"+i))==null,"Proponer");
                     Check(r.SnapshotFor(0).VotesReceived==1 && Act(i,ActionKind.Vote,pos)!=null,"Voto autor");
+                    for (int receiver = 0; receiver < n; receiver++)
+                    {
+                        var snapshot = r.SnapshotFor((ulong)receiver);
+                        Check(snapshot.ProposedPosition == pos && snapshot.VotesByPosition.Length == i+1 &&
+                              snapshot.VotesByPosition[pos] == 1 && snapshot.VotesByPosition.Sum() == 1,
+                              "El autor ya cuenta como primer voto");
+                    }
                     for(int j=0;j<n;j++) if(j!=i)
+                    {
+                        var before = r.SnapshotFor((ulong)j);
+                        Check(before.VotesByPosition.Sum() == before.VotesReceived &&
+                              before.VotesByPosition[pos] == before.VotesReceived, "Recuento por posición");
                         Check(Act(j,ActionKind.Vote,n==2 && i==1 ? 1-pos : pos)==null,"Voto");
+                    }
                     if(n==2 && i==1)
                     {
-                        Check(r.SnapshotFor(0).IsRunoff,"Desempate");
+                        var tie = r.SnapshotFor(0);
+                        Check(tie.IsRunoff && tie.ProposedPosition == pos &&
+                              tie.VotesByPosition.Sum() == 0 && tie.OwnVote == -1, "Desempate");
                         Check(Act(0,ActionKind.Vote,pos)==null && Act(1,ActionKind.Vote,pos)==null,"Repetir");
                     }
                     var s=r.SnapshotFor(0);
+                    Check(s.VotesByPosition.Length == 0 && s.ProposedPosition == -1, "Limpiar recuento");
                     Check(s.Board.Length==i+1 && s.Board[pos].Answer=="A:"+i && s.Board.All(c=>c.Number==0),"Tablero");
                     Check(Act(i,ActionKind.Place)!=null,"Segunda carta");
                 }

@@ -29,6 +29,7 @@ namespace OrdenOnline
         private int[] slots = Array.Empty<int>();
         private RoundQuestion question = new RoundQuestion("", "", "");
         private int round, revision;
+        private int proposedPosition = -1;
         private bool runoff, won;
         public int Stage { get; private set; }
         public RoundPhase Phase { get; private set; } = RoundPhase.Lobby;
@@ -108,6 +109,7 @@ namespace OrdenOnline
         }
         private void ClearTurn()
         {
+            proposedPosition = -1;
             owner = null;
             answer = "";
             votes.Clear();
@@ -176,6 +178,7 @@ namespace OrdenOnline
                         return "Escribe una respuesta válida de hasta 100 caracteres.";
                     answer = clean;
                     slots = Enumerable.Range(0,board.Count+1).ToArray();
+                    proposedPosition = slot;
                     votes.Add(sender,slot);
                     Next(RoundPhase.Voting);
                     break;
@@ -229,7 +232,12 @@ namespace OrdenOnline
         public RoomSnapshot SnapshotFor(ulong receiver)
         {
             var local = players.Find(x=>x.Id==receiver);
+            var counts = Phase == RoundPhase.Voting ? new int[board.Count + 1] : Array.Empty<int>();
+            if (Phase == RoundPhase.Voting)
+                foreach (int position in votes.Values) counts[position]++;
             return new RoomSnapshot {
+                ProposedPosition = Phase == RoundPhase.Voting ? proposedPosition : -1,
+                VotesByPosition = counts,
                 LocalPlayerId=Id(receiver), IsHost=receiver==hostId, Phase=Phase, Stage=Stage,
                 Round=round, Revision=revision, Question=new RoundQuestion(question.Text,question.Low,question.High),
                 Players=players.Select(x=>new PlayerView {Id=Id(x.Id),Name=x.Name,IsHost=x.Id==hostId,
