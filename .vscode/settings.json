@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "ITO ONLINE.sln"
+    "dotnet.defaultSolution": "ITO ONLINE.slnx"
 }

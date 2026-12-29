@@ -734,7 +734,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -776,6 +778,19 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -1222,9 +1237,29 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Atlas de sprites de ajustes_0: 595021996529243560
+      Atlas de sprites de ajustes_1: -4359264254027487703
+      Atlas de sprites de ajustes_124: -2729323903886187226
+      Atlas de sprites de ajustes_127: -2305270575434428780
+      Atlas de sprites de ajustes_133: -1816405824281437552
+      Atlas de sprites de ajustes_134: -3460014149818648550
+      Atlas de sprites de ajustes_179: 3605405400562650670
+      Atlas de sprites de ajustes_192: -4739129308722316942
+      Atlas de sprites de ajustes_2: -4651876791607099686
+      Atlas de sprites de ajustes_208: -1031047521013252976
+      Atlas de sprites de ajustes_219: 5053630579839970685
       Atlas de sprites de ajustes_3: -566784942
+      Atlas de sprites de ajustes_58: -343154066372379626
+      Atlas de sprites de ajustes_62: -5975131432741338841
+      Atlas de sprites de ajustes_63: 6889713814240869827
+      Atlas de sprites de ajustes_64: -8153774061935846322
+      Atlas de sprites de ajustes_66: 5748907659665022298
+      Atlas de sprites de ajustes_76: 3018500029436991761
+      Atlas de sprites de ajustes_78: -5249813657451886782
+      Atlas de sprites de ajustes_8: -4349105227112587126
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
