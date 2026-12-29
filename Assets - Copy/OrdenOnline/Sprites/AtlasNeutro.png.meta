@@ -1,0 +1,1210 @@
+fileFormatVersion: 2
+guid: 622a3119fddcafb44bd8e8a087028ec6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1035690673186517717
+    second: AtlasNeutro_0
+  - first:
+      213: -1368037427519507714
+    second: AtlasNeutro_1
+  - first:
+      213: -5288309593108598498
+    second: AtlasNeutro_2
+  - first:
+      213: 6939358130938871657
+    second: AtlasNeutro_3
+  - first:
+      213: -6527232198318403856
+    second: AtlasNeutro_4
+  - first:
+      213: 86897064379474680
+    second: AtlasNeutro_5
+  - first:
+      213: -7012699407474245959
+    second: AtlasNeutro_6
+  - first:
+      213: 2948176897457825362
+    second: AtlasNeutro_7
+  - first:
+      213: 7485361291637372168
+    second: AtlasNeutro_8
+  - first:
+      213: -4139332828848821579
+    second: AtlasNeutro_9
+  - first:
+      213: 7270338485680766502
+    second: AtlasNeutro_10
+  - first:
+      213: 149339041476572176
+    second: AtlasNeutro_11
+  - first:
+      213: -7778871258055292934
+    second: AtlasNeutro_12
+  - first:
+      213: 9046024908554529001
+    second: AtlasNeutro_13
+  - first:
+      213: 6834298865383299072
+    second: AtlasNeutro_14
+  - first:
+      213: 191654796957389417
+    second: AtlasNeutro_15
+  - first:
+      213: -3981894497367397950
+    second: AtlasNeutro_16
+  - first:
+      213: 2332926929057556603
+    second: AtlasNeutro_17
+  - first:
+      213: 8045579793017860841
+    second: AtlasNeutro_18
+  - first:
+      213: -8011880955894152888
+    second: AtlasNeutro_19
+  - first:
+      213: -4639578605542023184
+    second: AtlasNeutro_20
+  - first:
+      213: -3964532415666501422
+    second: AtlasNeutro_21
+  - first:
+      213: -5043042032629502983
+    second: AtlasNeutro_22
+  - first:
+      213: -8208081599954806536
+    second: AtlasNeutro_23
+  - first:
+      213: 3740607583045744895
+    second: AtlasNeutro_24
+  - first:
+      213: -2570179949381396088
+    second: AtlasNeutro_25
+  - first:
+      213: 7371535531346962858
+    second: AtlasNeutro_26
+  - first:
+      213: -2268986833592059620
+    second: AtlasNeutro_27
+  - first:
+      213: -5660389453099874515
+    second: AtlasNeutro_28
+  - first:
+      213: -7273685044367029636
+    second: AtlasNeutro_29
+  - first:
+      213: 7589106167905617413
+    second: AtlasNeutro_30
+  - first:
+      213: -9017276496438689105
+    second: AtlasNeutro_31
+  - first:
+      213: 8257375133565432917
+    second: AtlasNeutro_32
+  - first:
+      213: 1759250109966504131
+    second: AtlasNeutro_33
+  - first:
+      213: -225759620552665521
+    second: AtlasNeutro_34
+  - first:
+      213: -358209876017575675
+    second: AtlasNeutro_35
+  - first:
+      213: -6353921098395678694
+    second: AtlasNeutro_36
+  - first:
+      213: -5382674486249644912
+    second: AtlasNeutro_37
+  - first:
+      213: 1992154295056141125
+    second: AtlasNeutro_38
+  - first:
+      213: 2641076087590521705
+    second: AtlasNeutro_39
+  - first:
+      213: 1725122699116912009
+    second: AtlasNeutro_40
+  - first:
+      213: -509371287552390033
+    second: AtlasNeutro_41
+  - first:
+      213: -8699469287315287752
+    second: AtlasNeutro_42
+  - first:
+      213: -7683950436542808620
+    second: AtlasNeutro_43
+  - first:
+      213: -1571210350616445676
+    second: AtlasNeutro_44
+  - first:
+      213: -6281193342932690279
+    second: AtlasNeutro_45
+  - first:
+      213: -2862890497651348521
+    second: AtlasNeutro_46
+  - first:
+      213: 1089315023482610190
+    second: AtlasNeutro_47
+  - first:
+      213: -4888954481114394849
+    second: AtlasNeutro_48
+  - first:
+      213: -209300104959858252
+    second: AtlasNeutro_49
+  - first:
+      213: -8441124011864145691
+    second: AtlasNeutro_50
+  - first:
+      213: 8304746359194687592
+    second: AtlasNeutro_51
+  - first:
+      213: 4789439735236767072
+    second: AtlasNeutro_52
+  - first:
+      213: -7200108182034582721
+    second: AtlasNeutro_53
+  - first:
+      213: -7419490324670999788
+    second: AtlasNeutro_54
+  - first:
+      213: -6047521359626931051
+    second: AtlasNeutro_55
+  - first:
+      213: 42947253845170129
+    second: AtlasNeutro_56
+  - first:
+      213: 89439006629599102
+    second: AtlasNeutro_57
+  - first:
+      213: 1394424377690125454
+    second: AtlasNeutro_58
+  - first:
+      213: 5386232349577321512
+    second: AtlasNeutro_59
+  - first:
+      213: -1104991002761208959
+    second: AtlasNeutro_60
+  - first:
+      213: 760153774987743160
+    second: AtlasNeutro_61
+  - first:
+      213: 3627577879270639937
+    second: AtlasNeutro_62
+  - first:
+      213: 4404861735629865281
+    second: AtlasNeutro_63
+  - first:
+      213: -3725527399049869024
+    second: AtlasNeutro_64
+  - first:
+      213: 3444621898248734111
+    second: AtlasNeutro_65
+  - first:
+      213: -8030222326707468257
+    second: AtlasNeutro_66
+  - first:
+      213: 789730353271801194
+    second: AtlasNeutro_67
+  - first:
+      213: -7390619883928367645
+    second: AtlasNeutro_68
+  - first:
+      213: -4383453877754858375
+    second: AtlasNeutro_69
+  - first:
+      213: -1208741250972348465
+    second: AtlasNeutro_70
+  - first:
+      213: 8010935680642495592
+    second: AtlasNeutro_71
+  - first:
+      213: 4732581119407474601
+    second: AtlasNeutro_72
+  - first:
+      213: -3201344777153254029
+    second: AtlasNeutro_73
+  - first:
+      213: 6704609919736887199
+    second: AtlasNeutro_74
+  - first:
+      213: 5893241122497958733
+    second: AtlasNeutro_75
+  - first:
+      213: 3628170269028204030
+    second: AtlasNeutro_76
+  - first:
+      213: 871585905575307335
+    second: AtlasNeutro_77
+  - first:
+      213: 6479468409624876474
+    second: AtlasNeutro_78
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AtlasNeutro_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1054
+        width: 178
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d488fe1dc70a1f0800000000000000
+      internalID: -1035690673186517717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_1
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 1051
+        width: 184
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2b2453531c30de0800000000000000
+      internalID: -1368037427519507714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_2
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 1040
+        width: 178
+        height: 214
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11b87891762c96b0800000000000000
+      internalID: -5288309593108598498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_3
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1037
+        width: 184
+        height: 220
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96f74db247d8d4060800000000000000
+      internalID: 6939358130938871657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_4
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 1083
+        width: 147
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fe4dbcf5ec9a65a0800000000000000
+      internalID: -6527232198318403856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_5
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 26
+        width: 488
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ec5e6b68b43100800000000000000
+      internalID: 86897064379474680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_6
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 1087
+        width: 159
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9beb7e43b03edae90800000000000000
+      internalID: -7012699407474245959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_8
+      rect:
+        serializedVersion: 2
+        x: 1599
+        y: 1085
+        width: 132
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80531838f6851e760800000000000000
+      internalID: 7485361291637372168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_10
+      rect:
+        serializedVersion: 2
+        x: 1844
+        y: 1076
+        width: 152
+        height: 152
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e7ad3355e65e460800000000000000
+      internalID: 7270338485680766502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_21
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 844
+        width: 152
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d84dafd5c62bf8c0800000000000000
+      internalID: -3964532415666501422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_22
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 839
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb21c19df3830ab0800000000000000
+      internalID: -5043042032629502983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_23
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 829
+        width: 138
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8164be549071e80800000000000000
+      internalID: -8208081599954806536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_25
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 838
+        width: 136
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8895a4414f2e45cd0800000000000000
+      internalID: -2570179949381396088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_26
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 838
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa92b1b7284fc4660800000000000000
+      internalID: 7371535531346962858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_27
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 839
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c19f4b71f70f280e0800000000000000
+      internalID: -2268986833592059620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_28
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 836
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d274d9d48c14271b0800000000000000
+      internalID: -5660389453099874515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_29
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 837
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7a8e626dfdae0b90800000000000000
+      internalID: -7273685044367029636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_37
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 587
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c1889c216ec45b0800000000000000
+      internalID: -5382674486249644912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_38
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 591
+        width: 132
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b0796c6cd85ab10800000000000000
+      internalID: 1992154295056141125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_39
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 587
+        width: 106
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b8c9965bcf6a420800000000000000
+      internalID: 2641076087590521705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_40
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 563
+        width: 124
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d93da64fdd0f710800000000000000
+      internalID: 1725122699116912009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_41
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 579
+        width: 8
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c08a243895ee8f0800000000000000
+      internalID: -509371287552390033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_42
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 590
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831d62366c6454780800000000000000
+      internalID: -8699469287315287752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_43
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 586
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd782e0acf1d5590800000000000000
+      internalID: -7683950436542808620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_44
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 585
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41df610c280f13ae0800000000000000
+      internalID: -1571210350616445676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_46
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 329
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db66a8b248f448d0800000000000000
+      internalID: -2862890497651348521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_51
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 283
+        width: 482
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868948130d2604370800000000000000
+      internalID: 8304746359194687592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_52
+      rect:
+        serializedVersion: 2
+        x: 1551
+        y: 283
+        width: 482
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06dadeb4012877240800000000000000
+      internalID: 4789439735236767072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_56
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 333
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d71581cc44989000800000000000000
+      internalID: 42947253845170129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_58
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 332
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e847d52659df95310800000000000000
+      internalID: 1394424377690125454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_59
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 328
+        width: 122
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c1642d8cdbfba40800000000000000
+      internalID: 5386232349577321512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_69
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 65
+        width: 842
+        height: 126
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974fc173ce7da23c0800000000000000
+      internalID: -4383453877754858375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_70
+      rect:
+        serializedVersion: 2
+        x: 1915
+        y: 79
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf8e668c30b93fe0800000000000000
+      internalID: -1208741250972348465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AtlasNeutro_78
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 27
+        width: 487
+        height: 204
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab55e095032bbe950800000000000000
+      internalID: 6479468409624876474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0724db94b442472478a46bab070db214
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AtlasNeutro_0: -1035690673186517717
+      AtlasNeutro_1: -1368037427519507714
+      AtlasNeutro_10: 7270338485680766502
+      AtlasNeutro_11: 149339041476572176
+      AtlasNeutro_12: -7778871258055292934
+      AtlasNeutro_13: 9046024908554529001
+      AtlasNeutro_14: 6834298865383299072
+      AtlasNeutro_15: 191654796957389417
+      AtlasNeutro_16: -3981894497367397950
+      AtlasNeutro_17: 2332926929057556603
+      AtlasNeutro_18: 8045579793017860841
+      AtlasNeutro_19: -8011880955894152888
+      AtlasNeutro_2: -5288309593108598498
+      AtlasNeutro_20: -4639578605542023184
+      AtlasNeutro_21: -3964532415666501422
+      AtlasNeutro_22: -5043042032629502983
+      AtlasNeutro_23: -8208081599954806536
+      AtlasNeutro_24: 3740607583045744895
+      AtlasNeutro_25: -2570179949381396088
+      AtlasNeutro_26: 7371535531346962858
+      AtlasNeutro_27: -2268986833592059620
+      AtlasNeutro_28: -5660389453099874515
+      AtlasNeutro_29: -7273685044367029636
+      AtlasNeutro_3: 6939358130938871657
+      AtlasNeutro_30: 7589106167905617413
+      AtlasNeutro_31: -9017276496438689105
+      AtlasNeutro_32: 8257375133565432917
+      AtlasNeutro_33: 1759250109966504131
+      AtlasNeutro_34: -225759620552665521
+      AtlasNeutro_35: -358209876017575675
+      AtlasNeutro_36: -6353921098395678694
+      AtlasNeutro_37: -5382674486249644912
+      AtlasNeutro_38: 1992154295056141125
+      AtlasNeutro_39: 2641076087590521705
+      AtlasNeutro_4: -6527232198318403856
+      AtlasNeutro_40: 1725122699116912009
+      AtlasNeutro_41: -509371287552390033
+      AtlasNeutro_42: -8699469287315287752
+      AtlasNeutro_43: -7683950436542808620
+      AtlasNeutro_44: -1571210350616445676
+      AtlasNeutro_45: -6281193342932690279
+      AtlasNeutro_46: -2862890497651348521
+      AtlasNeutro_47: 1089315023482610190
+      AtlasNeutro_48: -4888954481114394849
+      AtlasNeutro_49: -209300104959858252
+      AtlasNeutro_5: 86897064379474680
+      AtlasNeutro_50: -8441124011864145691
+      AtlasNeutro_51: 8304746359194687592
+      AtlasNeutro_52: 4789439735236767072
+      AtlasNeutro_53: -7200108182034582721
+      AtlasNeutro_54: -7419490324670999788
+      AtlasNeutro_55: -6047521359626931051
+      AtlasNeutro_56: 42947253845170129
+      AtlasNeutro_57: 89439006629599102
+      AtlasNeutro_58: 1394424377690125454
+      AtlasNeutro_59: 5386232349577321512
+      AtlasNeutro_6: -7012699407474245959
+      AtlasNeutro_60: -1104991002761208959
+      AtlasNeutro_61: 760153774987743160
+      AtlasNeutro_62: 3627577879270639937
+      AtlasNeutro_63: 4404861735629865281
+      AtlasNeutro_64: -3725527399049869024
+      AtlasNeutro_65: 3444621898248734111
+      AtlasNeutro_66: -8030222326707468257
+      AtlasNeutro_67: 789730353271801194
+      AtlasNeutro_68: -7390619883928367645
+      AtlasNeutro_69: -4383453877754858375
+      AtlasNeutro_7: 2948176897457825362
+      AtlasNeutro_70: -1208741250972348465
+      AtlasNeutro_71: 8010935680642495592
+      AtlasNeutro_72: 4732581119407474601
+      AtlasNeutro_73: -3201344777153254029
+      AtlasNeutro_74: 6704609919736887199
+      AtlasNeutro_75: 5893241122497958733
+      AtlasNeutro_76: 3628170269028204030
+      AtlasNeutro_77: 871585905575307335
+      AtlasNeutro_78: 6479468409624876474
+      AtlasNeutro_8: 7485361291637372168
+      AtlasNeutro_9: -4139332828848821579
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

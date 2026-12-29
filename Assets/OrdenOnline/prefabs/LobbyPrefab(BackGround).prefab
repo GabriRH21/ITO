@@ -539,7 +539,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2b55cf845f68b2645bbcb5792546cd3e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrdenOnline.LobbyPerfilUI
+  m_EditorClassIdentifier: Assembly-CSharp::OrdenOnline.LobbyProfileUI
   backGround: {fileID: 3763481251549756351}
   border: {fileID: 8804804678544817794}
   cardBack: {fileID: 3649138960345605495}
@@ -548,7 +548,7 @@ MonoBehaviour:
   face: {fileID: 3377645428195020011}
   lobbyPlayerName: {fileID: 1060880764516607010}
   crown: {fileID: 7657371973623895208}
-  mezclaConBlanco: 0.78
+  whiteBlend: 0.78
 --- !u!1 &7500108075904648816
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,21 +6,21 @@ namespace OrdenOnline
 {
     internal static class HostRoomSelfTest
     {
-        private static void Check(bool ok,string mensaje)
+        private static void Check(bool ok,string message)
         {
-            if (!ok) throw new Exception(mensaje);
+            if (!ok) throw new Exception(message);
         }
 
         [UnityEditor.MenuItem("Orden Online/Comprobar lógica sin conexión")]
         public static void Run()
         {
-            var banco = new BancoPreguntas();
-            Check(banco.Count>0,"Sin preguntas");
-            for (int k=0;k<Math.Max(11,banco.Count);k++)
+            var questionBank = new QuestionBank();
+            Check(questionBank.Count>0,"Sin preguntas");
+            for (int k=0;k<Math.Max(11,questionBank.Count);k++)
             {
                 int n=2+k%11;
                 var r=new HostRoom(0,new Random(42+k));
-                var q=banco.Get(k%banco.Count);
+                var q=questionBank.Get(k%questionBank.Count);
                 string Act(int id,ActionKind kind,int pos=0,string text="",int? stage=null) =>
                     r.Apply((ulong)id,new RoomAction {Kind=kind,Stage=stage ?? r.Stage,
                         Position=pos,Answer=text,Question=q});
@@ -30,18 +30,18 @@ namespace OrdenOnline
                 if(n==12) Check(!r.AddPlayer(12,"Otro",out _),"Aforo");
                 Check(Act(1,ActionKind.StartRound)!=null,"Inicio por invitado");
                 Check(Act(0,ActionKind.StartRound)==null,"Pregunta "+k);
-                var numeros=Enumerable.Range(0,n).Select(i=>r.SnapshotFor((ulong)i).OwnNumber).ToArray();
-                Check(numeros.Distinct().Count()==n && numeros.All(x=>x>=1 && x<=100),"Reparto");
+                var numbers=Enumerable.Range(0,n).Select(i=>r.SnapshotFor((ulong)i).OwnNumber).ToArray();
+                Check(numbers.Distinct().Count()==n && numbers.All(x=>x>=1 && x<=100),"Reparto");
                 Check(Act(1,ActionKind.Place)==null && Act(1,ActionKind.CancelPlacement)==null,"Cancelar");
                 for(int i=0;i<n;i++)
                 {
                     int old=r.Stage;
                     Check(Act(i,ActionKind.Place)==null,"Reservar");
-                    int otro=(i+1)%n;
-                    Check(Act(otro,ActionKind.Place,stage:old)!=null && Act(otro,ActionKind.Place)!=null,"Carrera");
-                    Check(Act(otro,ActionKind.SubmitAnswer,0,"0:no")!=null,"Intruso");
+                    int other=(i+1)%n;
+                    Check(Act(other,ActionKind.Place,stage:old)!=null && Act(other,ActionKind.Place)!=null,"Carrera");
+                    Check(Act(other,ActionKind.SubmitAnswer,0,"0:no")!=null,"Intruso");
                     Check(Act(i,ActionKind.SubmitAnswer,0,"99:no")!=null,"Hueco inválido");
-                    int pos=numeros.Take(i).Count(x=>x<numeros[i]);
+                    int pos=numbers.Take(i).Count(x=>x<numbers[i]);
                     Check(Act(i,ActionKind.SubmitAnswer,0,HostRoom.Proposal(pos,"A:"+i))==null,"Proponer");
                     Check(r.SnapshotFor(0).VotesReceived==1 && Act(i,ActionKind.Vote,pos)!=null,"Voto autor");
                     for(int j=0;j<n;j++) if(j!=i)

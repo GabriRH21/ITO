@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace OrdenOnline
 {
-    // Attach to Online, OUTSIDE MainMenu. No UI objects are instantiated here.
+    // Attach to Online, OUTSIDE MainMenu.
     public sealed class OnlineTestPanel : MonoBehaviour
     {
         [Header("Canvas · MainMenu")]
@@ -18,7 +18,7 @@ namespace OrdenOnline
         [SerializeField, InspectorName("Create")] private Button Create;
         [SerializeField, InspectorName("Join")] private Button Join;
 
-        [Header("Opcionales")]
+        [Header("Optional")]
         [SerializeField, InspectorName("playersInfo")] private TMP_Text playersInfo;
         [SerializeField, InspectorName("Background")] private GameObject Background;
         [SerializeField, InspectorName("Settings")] private Button Settings;
@@ -27,364 +27,479 @@ namespace OrdenOnline
         [SerializeField] private UnityEvent onSettings = new UnityEvent();
         [SerializeField] private UnityEvent onHowTo = new UnityEvent();
 
-        [Header("Conexión y partida")]
-        [Tooltip("Activado: solo este ordenador. Desactivado: Relay. En Web siempre se usa Relay.")]
-        [SerializeField] private bool modoLocal = false;
+        [Header("Connection and gameplay")]
+        [Tooltip("Enable for local play. Web always uses Relay.")]
+        [UnityEngine.Serialization.FormerlySerializedAs("modoLocal")]
+        [SerializeField] private bool localMode = false;
+
+        [Header("Settings popup")]
+        [SerializeField] private GameObject settingsMenu;
+        [SerializeField] private Button lobbySettingsButton;
+        [SerializeField] private Button menuLeaveButton;
+        private readonly HashSet<Button> settingsButtons = new HashSet<Button>();
+        private Button dismissButton;
+        private GameObject currentScreen;
 
         [Header("Canvas · LOBBY")]
         [SerializeField, InspectorName("LOBBY")] private GameObject Lobby;
         [SerializeField, InspectorName("people")] private TMP_Text people;
         [SerializeField, InspectorName("Code")] private TMP_Text Code;
-        [SerializeField, InspectorName("StartButton")] private Button comenzar;
-        [SerializeField, InspectorName("PlayersContainer")] private LobbyUI perfiles;
-        [SerializeField, InspectorName("CopyButton")] private Button copiar;
-        [SerializeField, InspectorName("Button (Salir de la sala)")] private Button salir;
+        [UnityEngine.Serialization.FormerlySerializedAs("comenzar")]
+        [SerializeField, InspectorName("StartButton")] private Button startButton;
+        [UnityEngine.Serialization.FormerlySerializedAs("perfiles")]
+        [SerializeField, InspectorName("PlayersContainer")] private LobbyUI profiles;
+        [UnityEngine.Serialization.FormerlySerializedAs("copiar")]
+        [SerializeField, InspectorName("CopyButton")] private Button copyButton;
+        [UnityEngine.Serialization.FormerlySerializedAs("salir")]
+        [SerializeField, InspectorName("Lobby Leave Button")] private Button leaveButton;
 
         [Header("Canvas · GamePlayScene")]
         [SerializeField, InspectorName("GamePlayScene")] private GameObject Gameplay;
         [SerializeField, InspectorName("Title")] private TMP_Text Title;
         [SerializeField, InspectorName("Question")] private TMP_Text Question;
-        [SerializeField, InspectorName("Posibilidad0")] private TMP_Text Posibilidad0;
-        [SerializeField, InspectorName("Posibilidad100")] private TMP_Text Posibilidad100;
-        [SerializeField, InspectorName("CardsBoard")] private TableroUI CardsBoard;
+        [UnityEngine.Serialization.FormerlySerializedAs("Posibilidad0")]
+        [SerializeField, InspectorName("Low Label")] private TMP_Text lowLabel;
+        [UnityEngine.Serialization.FormerlySerializedAs("Posibilidad100")]
+        [SerializeField, InspectorName("High Label")] private TMP_Text highLabel;
+        [SerializeField, InspectorName("CardsBoard")] private BoardUI CardsBoard;
         [SerializeField, InspectorName("NUMBER")] private TMP_Text NUMBER;
         [SerializeField, InspectorName("ToVote")] private GameObject ToVote;
         [SerializeField, InspectorName("Answer")] private TMP_Text Answer;
-        [SerializeField, InspectorName("Autor")] private TMP_Text Autor;
+        [UnityEngine.Serialization.FormerlySerializedAs("Autor")]
+        [SerializeField, InspectorName("Author")] private TMP_Text authorLabel;
         [SerializeField, InspectorName("ToType")] private GameObject ToType;
-        [SerializeField, InspectorName("InputField (TMP)")] private TMP_InputField entrada;
-        [SerializeField, InspectorName("ConfirmatioUploadButton")] private Button accion;
-        [SerializeField, InspectorName("ConfirmatioUploadButton / Text (TMP)")] private TMP_Text etiqueta;
+        [UnityEngine.Serialization.FormerlySerializedAs("entrada")]
+        [SerializeField, InspectorName("InputField (TMP)")] private TMP_InputField answerInput;
+        [UnityEngine.Serialization.FormerlySerializedAs("accion")]
+        [SerializeField, InspectorName("ConfirmatioUploadButton")] private Button actionButton;
+        [UnityEngine.Serialization.FormerlySerializedAs("etiqueta")]
+        [SerializeField, InspectorName("ConfirmatioUploadButton / Text (TMP)")] private TMP_Text actionLabel;
         [SerializeField, InspectorName("peopleWhoVoted")] private TMP_Text peopleWhoVoted;
-        [SerializeField, InspectorName("Settings (partida, opcional)")] private Button ajustesPartida;
+        [UnityEngine.Serialization.FormerlySerializedAs("ajustesPartida")]
+        [SerializeField, InspectorName("Gameplay Settings Button")] private Button gameplaySettingsButton;
 
-        private readonly BancoPreguntas banco = new BancoPreguntas();
-        private int elegido = -1, etapa = -1, nivel = -1;
-        private string borrador = "";
-        private bool Configurado => Lobby != null && people != null && Code != null && comenzar != null &&
-            Gameplay != null && Title != null && Question != null && Posibilidad0 != null &&
-            Posibilidad100 != null && CardsBoard != null && CardsBoard.Configurado && NUMBER != null &&
-            ToVote != null && Answer != null && Autor != null && ToType != null && entrada != null &&
-            accion != null && etiqueta != null && peopleWhoVoted != null;
+        private readonly QuestionBank questionBank = new QuestionBank();
+        private int selectedIndex = -1, stage = -1, roundNumber = -1;
+        private string draft = "";
+        private bool IsConfigured => Lobby != null && people != null && Code != null && startButton != null &&
+            Gameplay != null && Title != null && Question != null && lowLabel != null &&
+            highLabel != null && CardsBoard != null && CardsBoard.IsConfigured && NUMBER != null &&
+            ToVote != null && Answer != null && authorLabel != null && ToType != null && answerInput != null &&
+            actionButton != null && actionLabel != null && peopleWhoVoted != null;
 
         private OnlineManager online;
-        private string infoOriginal;
-        private bool fondoActivo;
-        private bool enlazado;
-        private int ultimaPregunta = -1;
-        private bool Local
+        private string originalInfo;
+        private bool backgroundVisible;
+        private bool bound;
+        private int lastQuestionIndex = -1;
+        private bool UseLocalMode
         {
             get
             {
 #if UNITY_WEBGL && !UNITY_EDITOR
                 return false;
 #else
-                return modoLocal;
+                return localMode;
 #endif
             }
         }
 
         private void Awake()
         {
-            infoOriginal = playersInfo != null ? playersInfo.text : "";
-            fondoActivo = Background != null && Background.activeSelf;
+            originalInfo = playersInfo != null ? playersInfo.text : "";
+            backgroundVisible = Background != null && Background.activeSelf;
         }
 
-        private void OnEnable() => Enlazar();
+        private void OnEnable() => Bind();
         private void Start()
         {
-            Enlazar();
-            if (!enlazado)
-                Debug.LogError("OnlineTestPanel: revisa OnlineManager y las referencias de MainMenu, LOBBY, GamePlayScene, TableroUI y CartaUI. Pon el script en Online, fuera de los paneles.", this);
+            Bind();
+            if (!bound)
+                Debug.LogError("OnlineTestPanel: revisa OnlineManager y las referencias de MainMenu, LOBBY, GamePlayScene, BoardUI y CardUI. Pon el script en Online, fuera de los paneles.", this);
         }
 
-        private void Enlazar()
+        private void Bind()
         {
-            if (!Configurado || enlazado || OnlineManager.Instance == null || MainMenu == null ||
+            if (!IsConfigured || bound || OnlineManager.Instance == null || MainMenu == null ||
                 InputFieldUser == null || InputFieldCode == null || Create == null || Join == null ||
                 transform.IsChildOf(MainMenu.transform) ||
                 (Lobby != null && transform.IsChildOf(Lobby.transform)) ||
                 (Gameplay != null && transform.IsChildOf(Gameplay.transform))) return;
             online = OnlineManager.Instance;
-            enlazado = true;
-            Create.onClick.AddListener(Crear);
-            Join.onClick.AddListener(Unirse);
-            InputFieldUser.onValueChanged.AddListener(AlEditar);
-            InputFieldCode.onValueChanged.AddListener(AlEditar);
-            if (Settings != null) Settings.onClick.AddListener(AbrirAjustes);
-            if (HowToLogo != null) HowToLogo.onClick.AddListener(AbrirAyuda);
-            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.AddListener(AbrirAyuda);
-            comenzar.onClick.AddListener(IniciarRondaAleatoria);
-            if (copiar != null) copiar.onClick.AddListener(CopiarCodigo);
-            if (salir != null) salir.onClick.AddListener(SalirDeSala);
-            if (perfiles == null || salir == null || copiar == null)
+            bound = true;
+            Create.onClick.AddListener(CreateSession);
+            Join.onClick.AddListener(JoinSession);
+            InputFieldUser.onValueChanged.AddListener(OnInputChanged);
+            InputFieldCode.onValueChanged.AddListener(OnInputChanged);
+            BindSettings();
+            if (HowToLogo != null) HowToLogo.onClick.AddListener(ShowHelp);
+            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.AddListener(ShowHelp);
+            startButton.onClick.AddListener(StartRandomRound);
+            if (copyButton != null) copyButton.onClick.AddListener(CopyRoomCode);
+            if (leaveButton != null) leaveButton.onClick.AddListener(LeaveRoom);
+            if (profiles == null || leaveButton == null || copyButton == null)
                 Debug.LogWarning("Revisa PlayersContainer, CopyButton y Button (Salir) en OnlineTestPanel.", this);
-            accion.onClick.AddListener(Accion);
-            entrada.characterLimit = 96;
-            entrada.onValueChanged.AddListener(EditarRespuesta);
-            CardsBoard.Selected += Elegir;
-            if (ajustesPartida != null) ajustesPartida.onClick.AddListener(AbrirAjustes);
-            Answer.richText = Autor.richText = false;
-            online.OnError += MostrarError;
-            online.OnConnectionChanged += Actualizar;
-            online.OnStateChanged += AlCambiarEstado;
-            Actualizar();
+            actionButton.onClick.AddListener(HandleAction);
+            answerInput.characterLimit = 96;
+            answerInput.onValueChanged.AddListener(OnAnswerChanged);
+            CardsBoard.Selected += SelectSlot;
+            Answer.richText = authorLabel.richText = false;
+            online.OnError += ShowError;
+            online.OnConnectionChanged += Refresh;
+            online.OnStateChanged += OnRoomChanged;
+            Refresh();
         }
 
         private void OnDisable()
         {
-            if (!enlazado) return;
-            enlazado = false;
-            if (copiar != null) copiar.onClick.RemoveListener(CopiarCodigo);
-            if (salir != null) salir.onClick.RemoveListener(SalirDeSala);
-            if (comenzar != null) comenzar.onClick.RemoveListener(IniciarRondaAleatoria);
-            if (accion != null) accion.onClick.RemoveListener(Accion);
-            if (entrada != null) entrada.onValueChanged.RemoveListener(EditarRespuesta);
-            if (CardsBoard != null) CardsBoard.Selected -= Elegir;
-            if (ajustesPartida != null) ajustesPartida.onClick.RemoveListener(AbrirAjustes);
-            if (Create != null) Create.onClick.RemoveListener(Crear);
-            if (Join != null) Join.onClick.RemoveListener(Unirse);
-            if (InputFieldUser != null) InputFieldUser.onValueChanged.RemoveListener(AlEditar);
-            if (InputFieldCode != null) InputFieldCode.onValueChanged.RemoveListener(AlEditar);
-            if (Settings != null) Settings.onClick.RemoveListener(AbrirAjustes);
-            if (HowToLogo != null) HowToLogo.onClick.RemoveListener(AbrirAyuda);
-            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.RemoveListener(AbrirAyuda);
+            if (!bound) return;
+            bound = false;
+            if (copyButton != null) copyButton.onClick.RemoveListener(CopyRoomCode);
+            if (leaveButton != null) leaveButton.onClick.RemoveListener(LeaveRoom);
+            if (startButton != null) startButton.onClick.RemoveListener(StartRandomRound);
+            if (actionButton != null) actionButton.onClick.RemoveListener(HandleAction);
+            if (answerInput != null) answerInput.onValueChanged.RemoveListener(OnAnswerChanged);
+            if (CardsBoard != null) CardsBoard.Selected -= SelectSlot;
+            if (Create != null) Create.onClick.RemoveListener(CreateSession);
+            if (Join != null) Join.onClick.RemoveListener(JoinSession);
+            if (InputFieldUser != null) InputFieldUser.onValueChanged.RemoveListener(OnInputChanged);
+            if (InputFieldCode != null) InputFieldCode.onValueChanged.RemoveListener(OnInputChanged);
+            UnbindSettings();
+            if (HowToLogo != null) HowToLogo.onClick.RemoveListener(ShowHelp);
+            if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.RemoveListener(ShowHelp);
             if (online != null)
             {
-                online.OnError -= MostrarError;
-                online.OnConnectionChanged -= Actualizar;
-                online.OnStateChanged -= AlCambiarEstado;
+                online.OnError -= ShowError;
+                online.OnConnectionChanged -= Refresh;
+                online.OnStateChanged -= OnRoomChanged;
             }
         }
 
-        private void AbrirAjustes() => onSettings.Invoke();
-        private void AbrirAyuda() => onHowTo.Invoke();
-        private void Crear() => Conectar(true);
-        private void Unirse() => Conectar(false);
-        private bool Disponible => online != null && !online.IsBusy && !online.IsClosing && !online.InRoom;
-
-        private async void Conectar(bool crear)
+        // Resolve inactive scene objects once. The existing menu keeps its anchors and pivot.
+        private void BindSettings()
         {
-            if (!Disponible) return;
-            string nombre = InputFieldUser.text.Trim();
-            string codigo = InputFieldCode.text.Trim().ToUpperInvariant();
-            if (nombre.Length == 0) { MostrarError("Escribe tu nombre."); return; }
-            if (!crear && !Local && codigo.Length == 0) { MostrarError("Introduce el código de sala."); return; }
+            if (settingsMenu == null && Lobby.transform.parent != null)
+                settingsMenu = Lobby.transform.parent.Find("SettingsMenu")?.gameObject;
+            if (lobbySettingsButton == null)
+                lobbySettingsButton = Lobby.transform.Find("Tools/Settings")?.GetComponent<Button>();
+            if (gameplaySettingsButton == null)
+                gameplaySettingsButton = Gameplay.transform.Find("Tools/Settings")?.GetComponent<Button>();
+            if (settingsMenu != null)
+            {
+                if (menuLeaveButton == null)
+                    menuLeaveButton = settingsMenu.transform.Find("ExitButton")?.GetComponent<Button>();
+                // A hit surface on the root keeps gaps between controls inside the popup.
+                var surface = settingsMenu.GetComponent<Graphic>();
+                if (surface == null)
+                {
+                    surface = settingsMenu.AddComponent<Image>();
+                    surface.color = Color.clear;
+                }
+                surface.raycastTarget = true;
+                CloseSettings();
+            }
+            else Debug.LogWarning("Asigna Settings Menu en OnlineTestPanel.", this);
+
+            foreach (var gear in new[] { Settings, lobbySettingsButton, gameplaySettingsButton })
+                if (gear != null && settingsButtons.Add(gear)) gear.onClick.AddListener(ToggleSettings);
+            if (menuLeaveButton != null && menuLeaveButton != leaveButton)
+                menuLeaveButton.onClick.AddListener(LeaveRoom);
+        }
+
+        private void UnbindSettings()
+        {
+            CloseSettings();
+            foreach (var gear in settingsButtons)
+                if (gear != null) gear.onClick.RemoveListener(ToggleSettings);
+            settingsButtons.Clear();
+            if (menuLeaveButton != null && menuLeaveButton != leaveButton)
+                menuLeaveButton.onClick.RemoveListener(LeaveRoom);
+        }
+
+        private void CreateDismissButton()
+        {
+            // Consume the outside click, including clicks on the gear, before it reaches gameplay.
+            var layer = new GameObject("Settings Dismiss Area", typeof(RectTransform), typeof(Image), typeof(Button));
+            layer.layer = settingsMenu.layer;
+            var rect = (RectTransform)layer.transform;
+            rect.SetParent(settingsMenu.transform.parent, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var image = layer.GetComponent<Image>();
+            image.color = Color.clear;
+            image.raycastTarget = true;
+            dismissButton = layer.GetComponent<Button>();
+            dismissButton.targetGraphic = image;
+            dismissButton.transition = Selectable.Transition.None;
+            dismissButton.navigation = new Navigation { mode = Navigation.Mode.None };
+            dismissButton.onClick.AddListener(CloseSettings);
+        }
+
+        public void ToggleSettings()
+        {
+            if (settingsMenu == null) { onSettings.Invoke(); return; }
+            if (settingsMenu.activeSelf) { CloseSettings(); return; }
+            if (dismissButton == null) CreateDismissButton();
+            dismissButton.transform.SetAsLastSibling();
+            dismissButton.gameObject.SetActive(true);
+            settingsMenu.transform.SetAsLastSibling();
+            settingsMenu.SetActive(true);
+            RefreshMenuExit();
+            onSettings.Invoke();
+        }
+
+        private void RefreshMenuExit()
+        {
+            if (menuLeaveButton == null) return;
+            bool inRoom = online != null && online.InRoom;
+            menuLeaveButton.gameObject.SetActive(inRoom);
+            menuLeaveButton.interactable = inRoom && !online.IsClosing && !online.IsBusy;
+        }
+
+        public void CloseSettings()
+        {
+            SetVisible(settingsMenu, false);
+            if (dismissButton != null) dismissButton.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (dismissButton != null) Destroy(dismissButton.gameObject);
+        }
+
+        private void ShowHelp() => onHowTo.Invoke();
+        private void CreateSession() => Connect(true);
+        private void JoinSession() => Connect(false);
+        private bool CanConnect => online != null && !online.IsBusy && !online.IsClosing && !online.InRoom;
+
+        private async void Connect(bool createRoom)
+        {
+            if (!CanConnect) return;
+            string playerName = InputFieldUser.text.Trim();
+            string roomCode = InputFieldCode.text.Trim().ToUpperInvariant();
+            if (playerName.Length == 0) { ShowError("Escribe tu nombre."); return; }
+            if (!createRoom && !UseLocalMode && roomCode.Length == 0) { ShowError("Introduce el código de sala."); return; }
             try
             {
 #if !UNITY_WEBGL || UNITY_EDITOR
-                if (Local)
+                if (UseLocalMode)
                 {
-                    if (crear) await online.CreateLocalRoom(nombre);
-                    else await online.JoinLocalRoom(nombre);
+                    if (createRoom) await online.CreateLocalRoom(playerName);
+                    else await online.JoinLocalRoom(playerName);
                     return;
                 }
 #endif
-                if (crear) await online.CreateRoom(nombre);
-                else await online.JoinRoom(codigo, nombre);
+                if (createRoom) await online.CreateRoom(playerName);
+                else await online.JoinRoom(roomCode, playerName);
             }
             catch (Exception ex)
             {
-                if (this != null && enlazado) { Actualizar(); MostrarError(ex.Message); }
+                if (this != null && bound) { Refresh(); ShowError(ex.Message); }
             }
         }
 
-        private void AlEditar(string value)
+        private void OnInputChanged(string value)
         {
-            if (Disponible && playersInfo != null) playersInfo.text = infoOriginal;
+            if (CanConnect && playersInfo != null) playersInfo.text = originalInfo;
         }
 
-        private void MostrarError(string mensaje)
+        private void ShowError(string message)
         {
             if (playersInfo != null && online != null && !online.InRoom)
             {
                 playersInfo.richText = false;
-                playersInfo.text = mensaje;
+                playersInfo.text = message;
             }
-            else Debug.LogWarning(mensaje, this);
+            else Debug.LogWarning(message, this);
         }
 
-        private void AlCambiarEstado(RoomSnapshot estado) => Actualizar();
+        private void OnRoomChanged(RoomSnapshot state) => Refresh();
 
-        private static void Mostrar(GameObject panel, bool visible)
+        private static void SetVisible(GameObject panel, bool visible)
         {
             if (panel != null && panel.activeSelf != visible) panel.SetActive(visible);
         }
 
-        public void IniciarRondaAleatoria()
+        public void StartRandomRound()
         {
-            if (online == null || online.IsClosing || !online.IsHost || banco.Count == 0) return;
-            var estado = online.CurrentState;
-            if (estado == null || estado.Players.Length < 2 ||
-                (estado.Phase != RoundPhase.Lobby && estado.Phase != RoundPhase.Results)) return;
-            int total = banco.Count;
-            bool excluir = total > 1 && ultimaPregunta >= 0 && ultimaPregunta < total;
-            int indice = UnityEngine.Random.Range(0, excluir ? total - 1 : total);
-            if (excluir && indice >= ultimaPregunta) indice++;
-            var elegida = banco.Get(indice);
-            string titulo = elegida.Text.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ').Trim();
-            if (online.StartRound(new RoundQuestion(titulo, elegida.Low, elegida.High)))
-                ultimaPregunta = indice;
+            if (online == null || online.IsClosing || !online.IsHost || questionBank.Count == 0) return;
+            var state = online.CurrentState;
+            if (state == null || state.Players.Length < 2 ||
+                (state.Phase != RoundPhase.Lobby && state.Phase != RoundPhase.Results)) return;
+            int total = questionBank.Count;
+            bool excludeLast = total > 1 && lastQuestionIndex >= 0 && lastQuestionIndex < total;
+            int index = UnityEngine.Random.Range(0, excludeLast ? total - 1 : total);
+            if (excludeLast && index >= lastQuestionIndex) index++;
+            var question = questionBank.Get(index);
+            string title = question.Text.Replace("\r\n", " ").Replace('\n', ' ').Replace('\r', ' ').Trim();
+            if (online.StartRound(new RoundQuestion(title, question.Low, question.High)))
+                lastQuestionIndex = index;
         }
 
         // For manually wired Canvas buttons. Gameplay stays active through Results.
-        public void VolverAlLobby()
+        public void ReturnToLobby()
         {
             if (online != null && online.IsHost) online.ReturnToLobby();
         }
 
-        private bool PuedeCopiar => online != null && !online.IsClosing &&
+        private bool CanCopy => online != null && !online.IsClosing &&
             online.CurrentState?.Phase == RoundPhase.Lobby && !online.IsLocalRoom &&
             !string.IsNullOrWhiteSpace(online.RoomCode);
 
-        private void CopiarCodigo()
+        private void CopyRoomCode()
         {
-            if (PuedeCopiar) GUIUtility.systemCopyBuffer = online.RoomCode.Trim();
+            if (CanCopy) GUIUtility.systemCopyBuffer = online.RoomCode.Trim();
         }
 
-        public void SalirDeSala()
+        public void LeaveRoom()
         {
             if (online == null || online.IsClosing || !online.InRoom) return;
+            CloseSettings();
             online.LeaveRoom();
-            // Si el cierre es asíncrono, los eventos de OnlineManager completan el cambio.
-            if (this != null && enlazado) Actualizar();
+            // Connection events finish the transition if shutdown is asynchronous.
+            if (this != null && bound) Refresh();
         }
 
-        private static bool SoyAutor(RoomSnapshot s) => s.ActivePlayerId == s.LocalPlayerId;
-        private bool Valida() => HostRoom.TryText(entrada.text,96,false,out _);
+        private static bool IsAuthor(RoomSnapshot s) => s.ActivePlayerId == s.LocalPlayerId;
+        private bool IsAnswerValid() => HostRoom.TryText(answerInput.text,96,false,out _);
 
-        private void EditarRespuesta(string valor)
+        private void OnAnswerChanged(string value)
         {
             var s = online.CurrentState;
-            if (s != null && s.CanPlace) accion.interactable = Valida();
+            if (s != null && s.CanPlace) actionButton.interactable = IsAnswerValid();
         }
 
-        private void Accion()
+        private void HandleAction()
         {
             var s = online.CurrentState;
-            if (s == null || !accion.interactable) return;
+            if (s == null || !actionButton.interactable) return;
             switch (s.Phase)
             {
                 case RoundPhase.WaitingForPlacement:
-                    if (!s.CanPlace || !Valida()) return;
-                    borrador = entrada.text.Trim();
+                    if (!s.CanPlace || !IsAnswerValid()) return;
+                    draft = answerInput.text.Trim();
                     online.RequestPlaceCard();
                     break;
                 case RoundPhase.WritingAnswer:
-                    if (SoyAutor(s)) online.CancelPlacement();
+                    if (IsAuthor(s)) online.CancelPlacement();
                     break;
                 case RoundPhase.Voting:
-                    if (elegido>=0 && s.OwnVote<0) online.VotePosition(elegido);
+                    if (selectedIndex>=0 && s.OwnVote<0) online.VotePosition(selectedIndex);
                     break;
                 case RoundPhase.ReadyToReveal:
                     if (s.IsHost) online.RevealCards();
                     break;
                 case RoundPhase.Results:
-                    IniciarRondaAleatoria();
+                    StartRandomRound();
                     break;
             }
         }
 
-        private void Elegir(int posicion)
+        private void SelectSlot(int position)
         {
-            if (!enlazado) return;
+            if (!bound) return;
             var s = online.CurrentState;
             if (s == null) return;
-            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s))
-                online.SubmitAnswer(HostRoom.Proposal(posicion,borrador));
+            if (s.Phase==RoundPhase.WritingAnswer && IsAuthor(s))
+                online.SubmitAnswer(HostRoom.Proposal(position,draft));
             else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 &&
-                     Array.IndexOf(s.AvailablePositions,posicion)>=0)
+                     Array.IndexOf(s.AvailablePositions,position)>=0)
             {
-                elegido = posicion;
-                Actualizar();
+                selectedIndex = position;
+                Refresh();
             }
         }
 
-        private void Boton(string texto, bool activo)
+        private void SetActionButton(string text, bool enabledState)
         {
-            etiqueta.text = texto;
-            accion.interactable = activo;
+            actionLabel.text = text;
+            actionButton.interactable = enabledState;
         }
 
-        private void Actualizar()
+        private void Refresh()
         {
-            if (!enlazado || online == null) return;
+            if (!bound || online == null) return;
             var s = online.CurrentState;
             bool lobby = s != null && s.Phase == RoundPhase.Lobby;
-            Mostrar(MainMenu,s==null);
-            Mostrar(Background,fondoActivo);
-            Mostrar(Lobby,lobby);
-            Mostrar(Gameplay,s!=null && !lobby);
+            var nextScreen = s == null ? MainMenu : lobby ? Lobby : Gameplay;
+            if (currentScreen != nextScreen || online.IsClosing) CloseSettings();
+            currentScreen = nextScreen;
+            if (settingsMenu != null && settingsMenu.activeSelf) RefreshMenuExit();
+            SetVisible(MainMenu,s==null);
+            SetVisible(Background,backgroundVisible);
+            SetVisible(Lobby,lobby);
+            SetVisible(Gameplay,s!=null && !lobby);
             if (s==null || lobby)
             {
-                nivel = etapa = elegido = -1;
+                roundNumber = stage = selectedIndex = -1;
                 if (lobby)
                 {
                     people.text = "Jugadores: " + s.Players.Length + "/" + HostRoom.MaxPlayers;
                     Code.text = online.IsLocalRoom ? "Sala local" : online.RoomCode;
-                    if (copiar != null) copiar.interactable = PuedeCopiar;
-                    if (salir != null) salir.interactable = !online.IsClosing;
-                    comenzar.interactable = s.IsHost && s.Players.Length >= 2 && !online.IsBusy && !online.IsClosing;
-                    if (perfiles != null) perfiles.Pintar(s.Players);
+                    if (copyButton != null) copyButton.interactable = CanCopy;
+                    if (leaveButton != null) leaveButton.interactable = !online.IsClosing;
+                    startButton.interactable = s.IsHost && s.Players.Length >= 2 && !online.IsBusy && !online.IsClosing;
+                    if (profiles != null) profiles.Render(s.Players);
                 }
                 else
                 {
-                    InputFieldUser.interactable = Create.interactable = Join.interactable = Disponible;
-                    InputFieldCode.interactable = Disponible && !Local;
+                    InputFieldUser.interactable = Create.interactable = Join.interactable = CanConnect;
+                    InputFieldCode.interactable = CanConnect && !UseLocalMode;
                     if (playersInfo != null)
                         playersInfo.text = online.IsBusy ? "Conectando…" : online.IsClosing ? "Cerrando sala…" :
-                            string.IsNullOrEmpty(online.LastError) ? infoOriginal : online.LastError;
+                            string.IsNullOrEmpty(online.LastError) ? originalInfo : online.LastError;
                 }
                 return;
             }
-            if (nivel!=s.Round)
+            if (roundNumber!=s.Round)
             {
-                nivel=s.Round;
-                borrador="";
-                entrada.SetTextWithoutNotify("");
+                roundNumber=s.Round;
+                draft="";
+                answerInput.SetTextWithoutNotify("");
             }
-            if (etapa!=s.Stage) { etapa=s.Stage; elegido=-1; }
-            bool votando=s.Phase==RoundPhase.Voting;
-            bool colocando=s.Phase==RoundPhase.WritingAnswer;
-            bool libre=s.Phase==RoundPhase.WaitingForPlacement;
-            bool autor=SoyAutor(s);
-            bool votar=votando && s.OwnVote<0;
+            if (stage!=s.Stage) { stage=s.Stage; selectedIndex=-1; }
+            bool voting=s.Phase==RoundPhase.Voting;
+            bool placing=s.Phase==RoundPhase.WritingAnswer;
+            bool waiting=s.Phase==RoundPhase.WaitingForPlacement;
+            bool isAuthor=IsAuthor(s);
+            bool canVote=voting && s.OwnVote<0;
             Title.text="Nivel "+s.Round;
             Question.text=s.Question.Text.Replace(" Tu número", "\n\nTu número");
-            Posibilidad0.text="0 · "+s.Question.Low;
-            Posibilidad100.text="100 · "+s.Question.High;
+            lowLabel.text="0 · "+s.Question.Low;
+            highLabel.text="100 · "+s.Question.High;
             NUMBER.text=s.OwnNumber.ToString();
-            Mostrar(ToType,libre && s.CanPlace);
-            Mostrar(ToVote,!libre || !s.CanPlace);
-            entrada.interactable=libre && s.CanPlace;
-            Mostrar(peopleWhoVoted.gameObject,votando);
-            peopleWhoVoted.text=votando ? $"{s.VotesReceived} de {s.VotesNeeded} votos" : "";
-            CardsBoard.Pintar(s,(colocando && autor) || votar,votando ? (votar ? elegido : s.OwnVote) : -1);
-            Autor.text="";
+            SetVisible(ToType,waiting && s.CanPlace);
+            SetVisible(ToVote,!waiting || !s.CanPlace);
+            answerInput.interactable=waiting && s.CanPlace;
+            SetVisible(peopleWhoVoted.gameObject,voting);
+            peopleWhoVoted.text=voting ? $"{s.VotesReceived} de {s.VotesNeeded} votos" : "";
+            CardsBoard.Render(s,(placing && isAuthor) || canVote,voting ? (canVote ? selectedIndex : s.OwnVote) : -1);
+            authorLabel.text="";
             switch (s.Phase)
             {
                 case RoundPhase.WaitingForPlacement:
                     Answer.text="Tu carta ya está en la mesa";
-                    Boton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && Valida());
+                    SetActionButton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && IsAnswerValid());
                     break;
                 case RoundPhase.WritingAnswer:
-                    Answer.text=autor ? borrador : s.ActivePlayerName+" está eligiendo posición";
-                    Autor.text=autor ? "Pulsa un + para publicar y votar" : "";
-                    Boton(autor ? "Cancelar" : "Publicar respuesta",autor);
+                    Answer.text=isAuthor ? draft : s.ActivePlayerName+" está eligiendo posición";
+                    authorLabel.text=isAuthor ? "Pulsa un + para publicar y votar" : "";
+                    SetActionButton(isAuthor ? "Cancelar" : "Publicar respuesta",isAuthor);
                     break;
                 case RoundPhase.Voting:
                     Answer.text=s.PendingAnswer;
-                    Autor.text="Por "+s.ActivePlayerName;
+                    authorLabel.text="Por "+s.ActivePlayerName;
                     if (s.IsRunoff) Title.text+=" · Desempate";
-                    Boton("Confirmar voto",votar && elegido>=0);
+                    SetActionButton("Confirmar voto",canVote && selectedIndex>=0);
                     break;
                 case RoundPhase.ReadyToReveal:
                     Answer.text="Todas las cartas colocadas";
-                    Boton("Revelar cartas",s.IsHost);
+                    SetActionButton("Revelar cartas",s.IsHost);
                     break;
                 case RoundPhase.Results:
                     Answer.text=s.RoundWon ? "¡Orden correcto!" : "Hay cartas fuera de orden";
-                    Boton("Siguiente ronda",s.IsHost);
+                    SetActionButton("Siguiente ronda",s.IsHost);
                     break;
             }
         }

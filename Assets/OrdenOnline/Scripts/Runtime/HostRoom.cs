@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace OrdenOnline
 {
-    // Contrato del OnlineManager v0.4. No serializar esta clase.
+    // Network contract. Never serialize the host itself.
     internal sealed class HostRoom
     {
         internal const int MaxPlayers = 12, MinPlayers = 2, MaxName = 24,
@@ -74,7 +74,7 @@ namespace OrdenOnline
         {
             if (Contains(id)) { error = ""; return true; }
             if (!CanJoin(name, out string clean, out error)) return false;
-            // Solo el anfitrión sortea. Una salida libera su pareja sin alterar a los demás.
+            // Only the host assigns appearance. Departures free slots without reshuffling.
             var colors = Enumerable.Range(0, MaxPlayers).Except(players.Select(p => p.ColorIndex)).ToArray();
             var faces = Enumerable.Range(0, MaxPlayers).Except(players.Select(p => p.FaceIndex)).ToArray();
             players.Add(new Player {
@@ -124,8 +124,8 @@ namespace OrdenOnline
             Next(RoundPhase.Lobby);
         }
 
-        // Usa el mensaje SubmitAnswer existente para enviar pista y hueco de forma atómica.
-        // El separador solo se interpreta una vez. Los dos puntos dentro de la pista son válidos.
+        // Send the clue and slot together using SubmitAnswer.
+        // Split once to allow colons inside a clue.
         public static string Proposal(int slot, string text) =>
             slot.ToString(CultureInfo.InvariantCulture) + ":" + text;
 

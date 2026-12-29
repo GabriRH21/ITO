@@ -3,72 +3,73 @@ using UnityEngine;
 
 namespace OrdenOnline
 {
-    // PlayersContainer debe contener exclusivamente perfiles y puestos vacíos.
+    // PlayersContainer holds only profiles and empty slots.
     public sealed class LobbyUI : MonoBehaviour
     {
-        [SerializeField] private LobbyPerfilUI lobbyPrefab;
+        [SerializeField] private LobbyProfileUI lobbyPrefab;
         [SerializeField] private GameObject emptyPlayer;
-        [SerializeField] private Sprite[] caras = new Sprite[HostRoom.MaxPlayers];
+        [UnityEngine.Serialization.FormerlySerializedAs("caras")]
+        [SerializeField] private Sprite[] faces = new Sprite[HostRoom.MaxPlayers];
 
-        private readonly List<LobbyPerfilUI> perfiles = new List<LobbyPerfilUI>();
-        private readonly List<GameObject> huecos = new List<GameObject>();
-        private bool preparado;
+        private readonly List<LobbyProfileUI> profiles = new List<LobbyProfileUI>();
+        private readonly List<GameObject> slots = new List<GameObject>();
+        private bool initialized;
 
-        private bool Preparar()
+        private bool Initialize()
         {
-            if (lobbyPrefab == null || !lobbyPrefab.Listo || emptyPlayer == null ||
+            if (lobbyPrefab == null || !lobbyPrefab.IsReady || emptyPlayer == null ||
                 emptyPlayer == gameObject || lobbyPrefab.gameObject == emptyPlayer)
             {
                 Debug.LogError("LobbyUI: revisa LobbyPrefab, sus imágenes, nombre, corona y EmptyPlayer.", this);
                 return false;
             }
-            if (caras == null || caras.Length != HostRoom.MaxPlayers ||
-                System.Array.Exists(caras, c => c == null))
+            if (faces == null || faces.Length != HostRoom.MaxPlayers ||
+                System.Array.Exists(faces, c => c == null))
             {
                 Debug.LogError("LobbyUI: asigna las 12 caras del atlas en orden.", this);
                 return false;
             }
-            perfiles.Clear();
-            huecos.Clear();
+            profiles.Clear();
+            slots.Clear();
             for (int i = 0; i < transform.childCount; i++)
             {
-                var hijo = transform.GetChild(i);
-                var perfil = hijo.GetComponent<LobbyPerfilUI>();
-                if (perfil != null && perfil.Listo) perfiles.Add(perfil);
-                else if (perfil == null && (hijo.gameObject == emptyPlayer || hijo.name.StartsWith("EmptyPlayer")))
-                    huecos.Add(hijo.gameObject);
+                var child = transform.GetChild(i);
+                var profile = child.GetComponent<LobbyProfileUI>();
+                if (profile != null && profile.IsReady) profiles.Add(profile);
+                else if (profile == null && (child.gameObject == emptyPlayer || child.name.StartsWith("EmptyPlayer")))
+                    slots.Add(child.gameObject);
                 else
                 {
-                    Debug.LogError("PlayersContainer: revisa este hijo. Debe ser EmptyPlayer o tener LobbyPerfilUI configurado.", hijo.gameObject);
+                    Debug.LogError("PlayersContainer: revisa este hijo. Debe ser EmptyPlayer o tener LobbyProfileUI configurado.", child.gameObject);
                     return false;
                 }
             }
-            preparado = true;
+            initialized = true;
             return true;
         }
 
-        public void Pintar(PlayerView[] jugadores)
+        public void Render(PlayerView[] players)
         {
-            if (!preparado && !Preparar()) return;
-            int n = System.Math.Min(jugadores?.Length ?? 0, HostRoom.MaxPlayers);
-            int libres = HostRoom.MaxPlayers - n;
-            while (perfiles.Count < n) perfiles.Add(Instantiate(lobbyPrefab, transform, false));
-            while (huecos.Count < libres) huecos.Add(Instantiate(emptyPlayer, transform, false));
+            if (!initialized && !Initialize()) return;
+            int n = System.Math.Min(players?.Length ?? 0, HostRoom.MaxPlayers);
+            int available = HostRoom.MaxPlayers - n;
+            while (profiles.Count < n) profiles.Add(Instantiate(lobbyPrefab, transform, false));
+            while (slots.Count < available) slots.Add(Instantiate(emptyPlayer, transform, false));
 
-            for (int i = 0; i < perfiles.Count; i++)
+            for (int i = 0; i < profiles.Count; i++)
             {
-                var perfil = perfiles[i];
-                perfil.gameObject.SetActive(i < n);
+                var profile = profiles[i];
+                profile.gameObject.SetActive(i < n);
                 if (i >= n) continue;
-                var jugador = jugadores[i];
-                int cara = jugador.FaceIndex;
-                perfil.Pintar(jugador, caras[cara >= 0 && cara < caras.Length ? cara : 0]);
-                perfil.transform.SetSiblingIndex(i);
+                var player = players[i];
+                int faceIndex = player.FaceIndex;
+                profile.Render(player, faces[faceIndex >= 0 && faceIndex < faces.Length ? faceIndex : 0]);
+                profile.transform.SetSiblingIndex(i);
             }
-            for (int i = 0; i < huecos.Count; i++)
+            for (int i = 0; i < slots.Count; i++)
             {
-                huecos[i].SetActive(i < libres);
-                if (i < libres) huecos[i].transform.SetSiblingIndex(n + i);
+                slots[i].SetActive(i < available);
+                if (i < available) slots[i].transform.SetSiblingIndex(n + i);
             }
         }
     }
