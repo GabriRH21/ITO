@@ -60,10 +60,29 @@ namespace OrdenOnline
                     }
                     if(n==2 && i==1)
                     {
-                        var tie = r.SnapshotFor(0);
-                        Check(tie.IsRunoff && tie.ProposedPosition == pos &&
-                              tie.VotesByPosition.Sum() == 0 && tie.OwnVote == -1, "Desempate");
-                        Check(Act(0,ActionKind.Vote,pos)==null && Act(1,ActionKind.Vote,pos)==null,"Repetir");
+                        // The author places again, never sends a separate vote.
+                        for (int attempt=0; attempt<2; attempt++)
+                        {
+                            var tie = r.SnapshotFor(1);
+                            Check(tie.IsRunoff && tie.Phase == RoundPhase.WritingAnswer &&
+                                  tie.ActivePlayerId == "1" && tie.PendingAnswer == "A:1" &&
+                                  tie.Board.Length == 1 && tie.ProposedPosition == -1 &&
+                                  tie.VotesReceived == 0 && tie.OwnVote == -1, "Reabrir colocación");
+                            Check(Act(0,ActionKind.Vote,pos)!=null &&
+                                  Act(0,ActionKind.SubmitAnswer,0,"0:no")!=null, "Solo el autor recoloca");
+                            int choice = attempt==0 ? 1-pos : pos;
+                            Check(Act(1,ActionKind.SubmitAnswer,0,HostRoom.Proposal(choice,"otra"))==null,
+                                  "Recolocar");
+                            var retry = r.SnapshotFor(1);
+                            Check(retry.Phase == RoundPhase.Voting && retry.PendingAnswer == "A:1" &&
+                                  retry.ProposedPosition == choice && retry.OwnVote == choice &&
+                                  retry.VotesReceived == 1 && retry.VotesNeeded == 2 &&
+                                  retry.VotesByPosition[choice] == 1 && r.SnapshotFor(0).OwnVote == -1,
+                                  "Voto automático del autor");
+                            Check(Act(1,ActionKind.Vote,pos)!=null &&
+                                  Act(0,ActionKind.Vote,pos,stage:tie.Stage-1)!=null, "Voto duplicado o antiguo");
+                            Check(Act(0,ActionKind.Vote,pos)==null,"Votar tras empate");
+                        }
                     }
                     var s=r.SnapshotFor(0);
                     Check(s.VotesByPosition.Length == 0 && s.ProposedPosition == -1, "Limpiar recuento");

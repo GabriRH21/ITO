@@ -176,7 +176,8 @@ namespace OrdenOnline
                         || slot < 0 || slot > board.Count) return "Elige un hueco válido.";
                     if (!TryText(packet.Substring(split+1),MaxAnswer,false,out string clean))
                         return "Escribe una respuesta válida de hasta 100 caracteres.";
-                    answer = clean;
+                    // A tie reopens placement only. Keep the original clue on the host.
+                    if (!runoff) answer = clean;
                     slots = Enumerable.Range(0,board.Count+1).ToArray();
                     proposedPosition = slot;
                     votes.Add(sender,slot);
@@ -218,8 +219,10 @@ namespace OrdenOnline
             if (slots.Length > 1)
             {
                 votes.Clear();
+                proposedPosition = -1;
+                slots = Enumerable.Range(0, board.Count + 1).ToArray();
                 runoff = true;
-                Next(RoundPhase.Voting,"Empate");
+                Next(RoundPhase.WritingAnswer, "Empate. El autor vuelve a elegir posición.");
                 return;
             }
             owner.Answer = answer;

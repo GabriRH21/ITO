@@ -124,28 +124,21 @@ namespace OrdenOnline
         public event Action<int> Selected;
 
         public bool IsConfigured => zeroCard != null && firstSlot != null && cardPrefab != null &&
-            cardPrefab.IsConfigured && slotPrefab != null;
+            cardPrefab.IsConfigured && slotPrefab != null && slotPrefab.GetButton() != null &&
+            firstSlot.GetComponentInParent<AddCardButtonUI>(true) != null;
 
-        // Preserve the whole slot hierarchy even if Button is on the PlusButton child.
-        private static Transform SlotRoot(Button button)
+        private Button CreateSlot()
         {
-            var t = button.transform;
-            return t.name == "PlusButton" && t.parent != null ? t.parent : t;
-        }
-
-        private Button CreateSlot() {
             var slot = Instantiate(slotPrefab, transform, false);
             return slot.GetButton();
         }
 
-        private void RegisterSlot(Button button, int index) {
+        private void RegisterSlot(Button button, int index)
+        {
             slots.Add(button);
-
             var slotView = button.GetComponentInParent<AddCardButtonUI>(true);
-
             slotView.Initialize(button);
             slotViews.Add(slotView);
-
             button.onClick.AddListener(() => Selected?.Invoke(index));
         }
 
@@ -154,7 +147,7 @@ namespace OrdenOnline
             snapshot = s;
             lobbyProfiles = profiles;
             RefreshToolbox();
-            if (playerList != null) playerList.Render(s.Players);
+            if (playerList != null) playerList.Render(s.Players, profiles);
             if (slots.Count == 0) RegisterSlot(firstSlot,0);
             zeroCard.SetActive(true);
             zeroCard.transform.SetSiblingIndex(0);

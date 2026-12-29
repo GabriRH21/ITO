@@ -1,7 +1,5 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace OrdenOnline
 {
@@ -14,30 +12,15 @@ namespace OrdenOnline
         [Tooltip("Project prefab or PlayerInfo sample under PlayersContainer.")]
         private GameObject playerInfo;
 
-        private sealed class Row
-        {
-            public GameObject root;
-            public TMP_Text playerName;
-            public Image color;
-            public Transform check;
-        }
-
-        private readonly List<Row> rows = new List<Row>(12);
+        private readonly List<PlayerInfoData> rows = new List<PlayerInfoData>(12);
         private bool initialized;
 
-        private Row ReadRow(GameObject item)
+        private static PlayerInfoData ReadRow(GameObject item)
         {
-            var playerName = item.transform.Find("Name")?.GetComponent<TMP_Text>();
-            var color = item.transform.Find("Color")?.GetComponent<Image>();
-            if (playerName == null || color == null)
-            {
-                Debug.LogError("PlayerInfo necesita los hijos directos Name (TMP) y Color (Image).", item);
-                return null;
-            }
-            return new Row {
-                root = item, playerName = playerName, color = color,
-                check = item.transform.Find("Color/Check") ?? item.transform.Find("Check")
-            };
+            var row = item.GetComponent<PlayerInfoData>();
+            if (row != null && row.Bind()) return row;
+            Debug.LogError("Revisa PlayerInfoData y sus referencias en el prefab PlayerInfo.", item);
+            return null;
         }
 
         private bool Initialize()
@@ -48,21 +31,14 @@ namespace OrdenOnline
                 Debug.LogError("Asigna PlayersContainer y PlayerInfo en PlayerListUI.", this);
                 return false;
             }
-            var template = ReadRow(playerInfo);
-            if (template == null) return false;
-
-            // Reuse the scene sample even when a project prefab is assigned.
-            if (playerInfo.transform.parent == playersContainer)
-                rows.Add(template);
-            else
+            // Bind scene instances only, never modify the prefab asset.
+            var sample = playerInfo.transform.parent == playersContainer
+                ? playerInfo : playersContainer.Find("PlayerInfo")?.gameObject;
+            if (sample != null)
             {
-                var sample = playersContainer.Find("PlayerInfo");
-                if (sample != null)
-                {
-                    var row = ReadRow(sample.gameObject);
-                    if (row == null) return false;
-                    rows.Add(row);
-                }
+                var row = ReadRow(sample);
+                if (row == null) return false;
+                rows.Add(row);
             }
             initialized = true;
             return true;
@@ -90,7 +66,7 @@ namespace OrdenOnline
             return Color.white;
         }
 
-        public void Render(PlayerView[] players)
+        public void Render(PlayerView[] players, LobbyUI profiles = null)
         {
             if (!initialized && !Initialize()) return;
             int count = players?.Length ?? 0;
@@ -112,20 +88,12 @@ namespace OrdenOnline
                 var player = i < count ? players[i] : null;
                 if (player == null)
                 {
-                    row.root.SetActive(false);
+                    row.gameObject.SetActive(false);
                     continue;
                 }
 
-                row.color.color = GetColor(player);
-                row.playerName.richText = false;
-                string marker = "";
-                if (row.check != null)
-                    row.check.gameObject.SetActive(player.HasPlaced);
-                else if (player.HasPlaced)
-                    marker = row.playerName.font != null && row.playerName.font.HasCharacter('✓') ? "✓ " : "[x] ";
-
-                row.playerName.text = marker + player.Name;
-                if (!row.root.activeSelf) row.root.SetActive(true);
+                row.Render(player, profiles != null ? profiles.GetFace(player.FaceIndex) : null);
+                if (!row.gameObject.activeSelf) row.gameObject.SetActive(true);
             }
         }
     }
