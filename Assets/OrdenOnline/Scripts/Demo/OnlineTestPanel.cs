@@ -17,6 +17,7 @@ namespace OrdenOnline
         [SerializeField, InspectorName("InputFieldCode")] private TMP_InputField InputFieldCode;
         [SerializeField, InspectorName("Create")] private Button Create;
         [SerializeField, InspectorName("Join")] private Button Join;
+        [SerializeField, InspectorName("Exit Button")] private Button exitButton;
 
         [Header("Optional")]
         [SerializeField, InspectorName("playersInfo")] private TMP_Text playersInfo;
@@ -129,6 +130,7 @@ namespace OrdenOnline
             bound = true;
             Create.onClick.AddListener(CreateSession);
             Join.onClick.AddListener(JoinSession);
+            exitButton.onClick.AddListener(QuitGame);
             InputFieldUser.onValueChanged.AddListener(OnInputChanged);
             InputFieldCode.onValueChanged.AddListener(OnInputChanged);
             BindSettings();
@@ -297,6 +299,14 @@ namespace OrdenOnline
             {
                 if (this != null && bound) { Refresh(); ShowError(ex.Message); }
             }
+        }
+
+        private void QuitGame() {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void OnInputChanged(string value)
