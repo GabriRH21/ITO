@@ -27,8 +27,8 @@ namespace OrdenOnline
 
         private Vista Leer(GameObject objeto)
         {
-            var nombre = objeto.GetComponent<PlayerInfoData>().GetName();
-            var color = objeto.GetComponent<PlayerInfoData>().GetColor();
+            var nombre = objeto.transform.Find("Name")?.GetComponent<TMP_Text>();
+            var color = objeto.transform.Find("Color")?.GetComponent<Image>();
             if (nombre == null || color == null)
             {
                 Debug.LogError("PlayerInfo necesita los hijos directos Name (TMP) y Color (Image).", objeto);
@@ -36,7 +36,7 @@ namespace OrdenOnline
             }
             return new Vista {
                 raiz = objeto, nombre = nombre, color = color,
-                check = objeto.GetComponent<PlayerInfoData>().GetCheck()
+                check = objeto.transform.Find("Color/Check") ?? objeto.transform.Find("Check")
             };
         }
 
@@ -72,18 +72,21 @@ namespace OrdenOnline
             ((rgb >> 16) & 255)/255f, ((rgb >> 8) & 255)/255f, (rgb & 255)/255f, 1f);
 
         private static readonly Color[] tonos = {
-            RGB(0xF59C91), RGB(0x92C6F5), RGB(0x92DAB9), RGB(0xCCAEF2),
-            RGB(0xF6D778), RGB(0xF1A6CE), RGB(0x80D6DC), RGB(0xFFBB84),
-            RGB(0xB6D987), RGB(0xA6ACF0), RGB(0xDBAF93), RGB(0xE994AF)
+            RGB(0xFF686C), RGB(0x59B4FB), RGB(0x62DC92), RGB(0xB18BFA),
+            RGB(0xFFD365), RGB(0xFF995A), RGB(0xFE82A4), RGB(0x52D5CD),
+            RGB(0xAFDA61), RGB(0x809EFE), RGB(0xD4A06B), RGB(0xED80D4)
         };
 
-        // HostRoom envía Players en el mismo orden a todos. El orden de Board sí cambia.
-        private static Color Tono(int i) => tonos[i % tonos.Length];
+        public static Color ColorDe(PlayerView jugador)
+        {
+            int i = jugador.ColorIndex;
+            return tonos[i >= 0 && i < tonos.Length ? i : 0];
+        }
 
         public static Color ColorDe(PlayerView[] jugadores, string id)
         {
             for (int i=0; i<jugadores.Length; i++)
-                if (jugadores[i].Id == id) return Tono(i);
+                if (jugadores[i].Id == id) return ColorDe(jugadores[i]);
             return Color.white;
         }
 
@@ -113,7 +116,7 @@ namespace OrdenOnline
                     continue;
                 }
 
-                vista.color.color = Tono(i);
+                vista.color.color = ColorDe(jugador);
                 vista.nombre.richText = false;
                 string marca = "";
                 if (vista.check != null)

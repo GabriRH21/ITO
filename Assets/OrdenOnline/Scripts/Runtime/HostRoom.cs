@@ -15,6 +15,7 @@ namespace OrdenOnline
             public ulong Id;
             public string Name;
             public int Number;
+            public int ColorIndex, FaceIndex;
             public string Answer;
         }
 
@@ -73,7 +74,13 @@ namespace OrdenOnline
         {
             if (Contains(id)) { error = ""; return true; }
             if (!CanJoin(name, out string clean, out error)) return false;
-            players.Add(new Player {Id=id, Name=clean});
+            // Solo el anfitrión sortea. Una salida libera su pareja sin alterar a los demás.
+            var colors = Enumerable.Range(0, MaxPlayers).Except(players.Select(p => p.ColorIndex)).ToArray();
+            var faces = Enumerable.Range(0, MaxPlayers).Except(players.Select(p => p.FaceIndex)).ToArray();
+            players.Add(new Player {
+                Id=id, Name=clean, ColorIndex=colors[random.Next(colors.Length)],
+                FaceIndex=faces[random.Next(faces.Length)]
+            });
             notice = clean + " se ha unido.";
             revision++;
             return true;
@@ -226,7 +233,7 @@ namespace OrdenOnline
                 LocalPlayerId=Id(receiver), IsHost=receiver==hostId, Phase=Phase, Stage=Stage,
                 Round=round, Revision=revision, Question=new RoundQuestion(question.Text,question.Low,question.High),
                 Players=players.Select(x=>new PlayerView {Id=Id(x.Id),Name=x.Name,IsHost=x.Id==hostId,
-                    HasPlaced=x.Answer!=null}).ToArray(),
+                    ColorIndex=x.ColorIndex, FaceIndex=x.FaceIndex, HasPlaced=x.Answer!=null}).ToArray(),
                 Board=board.Select(x=>new CardView {PlayerId=Id(x.Id),PlayerName=x.Name,Answer=x.Answer,
                     Number=Phase==RoundPhase.Results ? x.Number : 0}).ToArray(),
                 ActivePlayerId=owner==null ? "" : Id(owner.Id), ActivePlayerName=owner?.Name ?? "",

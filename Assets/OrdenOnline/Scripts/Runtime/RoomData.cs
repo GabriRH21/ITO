@@ -30,6 +30,8 @@ namespace OrdenOnline
         public string Name;
         public bool IsHost;
         public bool HasPlaced;
+        public int ColorIndex;
+        public int FaceIndex;
     }
 
     [Serializable]

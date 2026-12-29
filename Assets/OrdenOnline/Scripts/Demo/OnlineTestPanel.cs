@@ -35,7 +35,10 @@ namespace OrdenOnline
         [SerializeField, InspectorName("LOBBY")] private GameObject Lobby;
         [SerializeField, InspectorName("people")] private TMP_Text people;
         [SerializeField, InspectorName("Code")] private TMP_Text Code;
-        [SerializeField, InspectorName("Button")] private Button comenzar;
+        [SerializeField, InspectorName("StartButton")] private Button comenzar;
+        [SerializeField, InspectorName("PlayersContainer")] private LobbyUI perfiles;
+        [SerializeField, InspectorName("CopyButton")] private Button copiar;
+        [SerializeField, InspectorName("Button (Salir de la sala)")] private Button salir;
 
         [Header("Canvas · GamePlayScene")]
         [SerializeField, InspectorName("GamePlayScene")] private GameObject Gameplay;
@@ -112,10 +115,14 @@ namespace OrdenOnline
             if (HowToLogo != null) HowToLogo.onClick.AddListener(AbrirAyuda);
             if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.AddListener(AbrirAyuda);
             comenzar.onClick.AddListener(IniciarRondaAleatoria);
+            if (copiar != null) copiar.onClick.AddListener(CopiarCodigo);
+            if (salir != null) salir.onClick.AddListener(SalirDeSala);
+            if (perfiles == null || salir == null || copiar == null)
+                Debug.LogWarning("Revisa PlayersContainer, CopyButton y Button (Salir) en OnlineTestPanel.", this);
             accion.onClick.AddListener(Accion);
             entrada.characterLimit = 96;
             entrada.onValueChanged.AddListener(EditarRespuesta);
-            CardsBoard.Selected += ChoosePlace;
+            CardsBoard.Selected += Elegir;
             if (ajustesPartida != null) ajustesPartida.onClick.AddListener(AbrirAjustes);
             Answer.richText = Autor.richText = false;
             online.OnError += MostrarError;
@@ -128,10 +135,12 @@ namespace OrdenOnline
         {
             if (!enlazado) return;
             enlazado = false;
+            if (copiar != null) copiar.onClick.RemoveListener(CopiarCodigo);
+            if (salir != null) salir.onClick.RemoveListener(SalirDeSala);
             if (comenzar != null) comenzar.onClick.RemoveListener(IniciarRondaAleatoria);
             if (accion != null) accion.onClick.RemoveListener(Accion);
             if (entrada != null) entrada.onValueChanged.RemoveListener(EditarRespuesta);
-            if (CardsBoard != null) CardsBoard.Selected -= ChoosePlace;
+            if (CardsBoard != null) CardsBoard.Selected -= Elegir;
             if (ajustesPartida != null) ajustesPartida.onClick.RemoveListener(AbrirAjustes);
             if (Create != null) Create.onClick.RemoveListener(Crear);
             if (Join != null) Join.onClick.RemoveListener(Unirse);
@@ -204,7 +213,7 @@ namespace OrdenOnline
 
         public void IniciarRondaAleatoria()
         {
-            if (online == null || !online.IsHost || banco.Count == 0) return;
+            if (online == null || online.IsClosing || !online.IsHost || banco.Count == 0) return;
             var estado = online.CurrentState;
             if (estado == null || estado.Players.Length < 2 ||
                 (estado.Phase != RoundPhase.Lobby && estado.Phase != RoundPhase.Results)) return;
@@ -224,9 +233,21 @@ namespace OrdenOnline
             if (online != null && online.IsHost) online.ReturnToLobby();
         }
 
+        private bool PuedeCopiar => online != null && !online.IsClosing &&
+            online.CurrentState?.Phase == RoundPhase.Lobby && !online.IsLocalRoom &&
+            !string.IsNullOrWhiteSpace(online.RoomCode);
+
+        private void CopiarCodigo()
+        {
+            if (PuedeCopiar) GUIUtility.systemCopyBuffer = online.RoomCode.Trim();
+        }
+
         public void SalirDeSala()
         {
-            if (online != null) online.LeaveRoom();
+            if (online == null || online.IsClosing || !online.InRoom) return;
+            online.LeaveRoom();
+            // Si el cierre es asíncrono, los eventos de OnlineManager completan el cambio.
+            if (this != null && enlazado) Actualizar();
         }
 
         private static bool SoyAutor(RoomSnapshot s) => s.ActivePlayerId == s.LocalPlayerId;
@@ -264,14 +285,16 @@ namespace OrdenOnline
             }
         }
 
-        private void ChoosePlace(int posicion) {
+        private void Elegir(int posicion)
+        {
             if (!enlazado) return;
             var s = online.CurrentState;
             if (s == null) return;
-            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s)) {
+            if (s.Phase==RoundPhase.WritingAnswer && SoyAutor(s))
                 online.SubmitAnswer(HostRoom.Proposal(posicion,borrador));
-            }
-            else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 && Array.IndexOf(s.AvailablePositions,posicion)>=0) {
+            else if (s.Phase==RoundPhase.Voting && s.OwnVote<0 &&
+                     Array.IndexOf(s.AvailablePositions,posicion)>=0)
+            {
                 elegido = posicion;
                 Actualizar();
             }
@@ -297,9 +320,12 @@ namespace OrdenOnline
                 nivel = etapa = elegido = -1;
                 if (lobby)
                 {
-                    people.text = "Personas: " + s.Players.Length + " / 12";
-                    Code.text = online.IsLocalRoom ? "Sala local" : "Código de la sala: " + online.RoomCode;
-                    comenzar.interactable = s.IsHost && s.Players.Length>=2 && !online.IsBusy;
+                    people.text = "Jugadores: " + s.Players.Length + "/" + HostRoom.MaxPlayers;
+                    Code.text = online.IsLocalRoom ? "Sala local" : online.RoomCode;
+                    if (copiar != null) copiar.interactable = PuedeCopiar;
+                    if (salir != null) salir.interactable = !online.IsClosing;
+                    comenzar.interactable = s.IsHost && s.Players.Length >= 2 && !online.IsBusy && !online.IsClosing;
+                    if (perfiles != null) perfiles.Pintar(s.Players);
                 }
                 else
                 {
@@ -339,12 +365,12 @@ namespace OrdenOnline
             {
                 case RoundPhase.WaitingForPlacement:
                     Answer.text="Tu carta ya está en la mesa";
-                    Boton(s.CanPlace ? "Publicar" : "Esperando…",s.CanPlace && Valida());
+                    Boton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && Valida());
                     break;
                 case RoundPhase.WritingAnswer:
                     Answer.text=autor ? borrador : s.ActivePlayerName+" está eligiendo posición";
                     Autor.text=autor ? "Pulsa un + para publicar y votar" : "";
-                    Boton(autor ? "Cancelar" : "Publicar",autor);
+                    Boton(autor ? "Cancelar" : "Publicar respuesta",autor);
                     break;
                 case RoundPhase.Voting:
                     Answer.text=s.PendingAnswer;
