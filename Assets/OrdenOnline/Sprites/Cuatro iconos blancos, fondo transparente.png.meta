@@ -1,0 +1,334 @@
+fileFormatVersion: 2
+guid: 624283b517121af4a8a7899e8db5cbaa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2733805337179686449
+    second: Cuatro iconos blancos, fondo transparente_0
+  - first:
+      213: 4519648194408330586
+    second: Cuatro iconos blancos, fondo transparente_1
+  - first:
+      213: -342231841568456892
+    second: Cuatro iconos blancos, fondo transparente_2
+  - first:
+      213: -1278131573640196051
+    second: Cuatro iconos blancos, fondo transparente_3
+  - first:
+      213: 3698271008639420518
+    second: Cuatro iconos blancos, fondo transparente_4
+  - first:
+      213: 5468405279021423612
+    second: Cuatro iconos blancos, fondo transparente_5
+  - first:
+      213: 5842594438610564846
+    second: Cuatro iconos blancos, fondo transparente_6
+  - first:
+      213: -2061980968631144507
+    second: Cuatro iconos blancos, fondo transparente_7
+  - first:
+      213: 1228090220586856866
+    second: Cuatro iconos blancos, fondo transparente_8
+  - first:
+      213: -5676073159123769430
+    second: Cuatro iconos blancos, fondo transparente_9
+  - first:
+      213: 3271252403253164991
+    second: Cuatro iconos blancos, fondo transparente_10
+  - first:
+      213: 4774452136122679226
+    second: Cuatro iconos blancos, fondo transparente_11
+  - first:
+      213: 5967947898710520772
+    second: Cuatro iconos blancos, fondo transparente_12
+  - first:
+      213: 3080484345863299003
+    second: Cuatro iconos blancos, fondo transparente_13
+  - first:
+      213: 4520351738034532950
+    second: Cuatro iconos blancos, fondo transparente_14
+  - first:
+      213: 6068293963149294486
+    second: Cuatro iconos blancos, fondo transparente_15
+  - first:
+      213: 2455919842873871461
+    second: Cuatro iconos blancos, fondo transparente_16
+  - first:
+      213: -3250191442538556932
+    second: Cuatro iconos blancos, fondo transparente_17
+  - first:
+      213: 1918737906264072285
+    second: Cuatro iconos blancos, fondo transparente_18
+  - first:
+      213: 2330291729667476440
+    second: Cuatro iconos blancos, fondo transparente_19
+  - first:
+      213: -6247192901352041405
+    second: Cuatro iconos blancos, fondo transparente_20
+  - first:
+      213: -7296161001247057944
+    second: Cuatro iconos blancos, fondo transparente_21
+  - first:
+      213: 5842776168675450760
+    second: Cuatro iconos blancos, fondo transparente_22
+  - first:
+      213: -8550931402767413873
+    second: Cuatro iconos blancos, fondo transparente_23
+  - first:
+      213: -301316883783640816
+    second: Cuatro iconos blancos, fondo transparente_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Cuatro iconos blancos, fondo transparente_0
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 95
+        width: 467
+        height: 306
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc97658b7829f0ad0800000000000000
+      internalID: -2733805337179686449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuatro iconos blancos, fondo transparente_1
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 494
+        width: 335
+        height: 339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55b171361409be30800000000000000
+      internalID: 4519648194408330586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuatro iconos blancos, fondo transparente_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 494
+        width: 332
+        height: 338
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44ffb7c04f5204bf0800000000000000
+      internalID: -342231841568456892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Cuatro iconos blancos, fondo transparente_17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 94
+        width: 471
+        height: 307
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1997f6a1005e2d0800000000000000
+      internalID: -3250191442538556932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b2e1e8b9aa7bbb247b259a37dd050b1c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Cuatro iconos blancos, fondo transparente_0: -2733805337179686449
+      Cuatro iconos blancos, fondo transparente_1: 4519648194408330586
+      Cuatro iconos blancos, fondo transparente_10: 3271252403253164991
+      Cuatro iconos blancos, fondo transparente_11: 4774452136122679226
+      Cuatro iconos blancos, fondo transparente_12: 5967947898710520772
+      Cuatro iconos blancos, fondo transparente_13: 3080484345863299003
+      Cuatro iconos blancos, fondo transparente_14: 4520351738034532950
+      Cuatro iconos blancos, fondo transparente_15: 6068293963149294486
+      Cuatro iconos blancos, fondo transparente_16: 2455919842873871461
+      Cuatro iconos blancos, fondo transparente_17: -3250191442538556932
+      Cuatro iconos blancos, fondo transparente_18: 1918737906264072285
+      Cuatro iconos blancos, fondo transparente_19: 2330291729667476440
+      Cuatro iconos blancos, fondo transparente_2: -342231841568456892
+      Cuatro iconos blancos, fondo transparente_20: -6247192901352041405
+      Cuatro iconos blancos, fondo transparente_21: -7296161001247057944
+      Cuatro iconos blancos, fondo transparente_22: 5842776168675450760
+      Cuatro iconos blancos, fondo transparente_23: -8550931402767413873
+      Cuatro iconos blancos, fondo transparente_24: -301316883783640816
+      Cuatro iconos blancos, fondo transparente_3: -1278131573640196051
+      Cuatro iconos blancos, fondo transparente_4: 3698271008639420518
+      Cuatro iconos blancos, fondo transparente_5: 5468405279021423612
+      Cuatro iconos blancos, fondo transparente_6: 5842594438610564846
+      Cuatro iconos blancos, fondo transparente_7: -2061980968631144507
+      Cuatro iconos blancos, fondo transparente_8: 1228090220586856866
+      Cuatro iconos blancos, fondo transparente_9: -5676073159123769430
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
