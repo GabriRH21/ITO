@@ -15,6 +15,9 @@ namespace OrdenOnline
         private readonly List<GameObject> slots = new List<GameObject>();
         private bool initialized;
 
+        internal Sprite GetFace(int index) =>
+            faces != null && index >= 0 && index < faces.Length ? faces[index] : null;
+
         private bool Initialize()
         {
             if (lobbyPrefab == null || !lobbyPrefab.IsReady || emptyPlayer == null ||

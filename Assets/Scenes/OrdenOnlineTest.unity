@@ -3015,7 +3015,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.5000038}
+  m_AnchoredPosition: {x: 0, y: -0.5}
   m_SizeDelta: {x: -20, y: -13}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &485431153
@@ -10414,6 +10414,7 @@ MonoBehaviour:
   playerList: {fileID: 1030614306}
   checkSprite: {fileID: 1011073879851125589, guid: 482309bf71fe7064aacde3c94de27f02, type: 3}
   addCardSprite: {fileID: -638520632334513461, guid: 482309bf71fe7064aacde3c94de27f02, type: 3}
+  toolboxPrefab: {fileID: 3903451343510611278, guid: 263fa5d3ab53b844dbc6139286e6db42, type: 3}
 --- !u!114 &1826370072
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -21,6 +21,103 @@ namespace OrdenOnline
         [SerializeField, InspectorName("Players")] private PlayerListUI playerList;
         [SerializeField] private Sprite checkSprite;
         [SerializeField] private Sprite addCardSprite;
+        [Header("Card details")]
+        [SerializeField] private InfoCardToolbox toolboxPrefab;
+        private RoomSnapshot snapshot;
+        private LobbyUI lobbyProfiles;
+        private GameObject overlay;
+        private InfoCardToolbox toolbox;
+        private string openPlayerId;
+        private int openRound;
+
+        private void OpenToolbox(string playerId)
+        {
+            if (overlay != null || snapshot == null || string.IsNullOrEmpty(playerId)) return;
+            var canvas = GetComponentInParent<Canvas>();
+            if (toolboxPrefab == null || canvas == null)
+            {
+                Debug.LogWarning("Asigna Toolbox Prefab en BoardUI y revisa el Canvas.", this);
+                return;
+            }
+
+            // Keep the modal outside ScrollRect and its clipping mask.
+            overlay = new GameObject("Card Details Overlay", typeof(RectTransform));
+            var parent = canvas.rootCanvas.transform;
+            overlay.layer = parent.gameObject.layer;
+            Stretch(overlay, parent);
+            var shade = new GameObject("Dismiss", typeof(RectTransform), typeof(Image), typeof(Button));
+            shade.layer = overlay.layer;
+            Stretch(shade, overlay.transform);
+            var dimmer = shade.GetComponent<Image>();
+            dimmer.raycastTarget = true;
+            var dismiss = shade.GetComponent<Button>();
+            dismiss.targetGraphic = dimmer;
+            dismiss.transition = Selectable.Transition.None;
+            dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
+            dismiss.onClick.AddListener(CloseToolbox);
+
+            toolbox = Instantiate(toolboxPrefab, overlay.transform, false);
+            var panel = (RectTransform)toolbox.transform;
+            panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
+            panel.anchoredPosition = Vector2.zero;
+            toolbox.gameObject.SetActive(true);
+            if (!toolbox.Initialize(dimmer, CloseToolbox))
+            {
+                CloseToolbox();
+                return;
+            }
+            openPlayerId = playerId;
+            openRound = snapshot.Round;
+            RefreshToolbox();
+        }
+
+        private static void Stretch(GameObject target, Transform parent)
+        {
+            var rect = (RectTransform)target.transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+
+        private void RefreshToolbox()
+        {
+            if (overlay == null) return;
+            if (toolbox == null || snapshot == null || snapshot.Round != openRound)
+            {
+                CloseToolbox();
+                return;
+            }
+            // Each player has one card per round. Its board index may change after a vote.
+            var card = Array.Find(snapshot.Board, c => c != null && c.PlayerId == openPlayerId);
+            var player = Array.Find(snapshot.Players, p => p != null && p.Id == openPlayerId);
+            if (player == null || card == null)
+            {
+                CloseToolbox();
+                return;
+            }
+            var face = lobbyProfiles != null ? lobbyProfiles.GetFace(player.FaceIndex) : null;
+            toolbox.Render(card, player, face, snapshot.Phase == RoundPhase.Results);
+        }
+
+        public void CloseToolbox()
+        {
+            if (overlay != null)
+            {
+                overlay.SetActive(false);
+                Destroy(overlay);
+            }
+            overlay = null;
+            toolbox = null;
+            openPlayerId = null;
+        }
+
+        private void OnDisable()
+        {
+            CloseToolbox();
+            snapshot = null;
+        }
+
         private readonly List<CardUI> cards = new List<CardUI>();
         private readonly List<Button> slots = new List<Button>();
         private readonly List<Color> colors = new List<Color>();
@@ -37,8 +134,11 @@ namespace OrdenOnline
             button.onClick.AddListener(() => Selected?.Invoke(index));
         }
 
-        public void Render(RoomSnapshot s, bool canSelect, int selectedIndex)
+        public void Render(RoomSnapshot s, bool canSelect, int selectedIndex, LobbyUI profiles = null)
         {
+            snapshot = s;
+            lobbyProfiles = profiles;
+            RefreshToolbox();
             if (playerList != null) playerList.Render(s.Players);
             if (slots.Count == 0) RegisterSlot(firstSlot,0);
             zeroCard.SetActive(true);
@@ -46,7 +146,9 @@ namespace OrdenOnline
             int n = s.Board.Length;
             while (cards.Count < n)
             {
-                cards.Add(Instantiate(cardPrefab,transform,false));
+                var view = Instantiate(cardPrefab, transform, false);
+                view.Clicked += OpenToolbox;
+                cards.Add(view);
                 RegisterSlot(Instantiate(slotPrefab,transform,false),slots.Count);
             }
             bool results = s.Phase == RoundPhase.Results;

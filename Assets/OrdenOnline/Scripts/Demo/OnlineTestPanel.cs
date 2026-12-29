@@ -130,7 +130,7 @@ namespace OrdenOnline
             bound = true;
             Create.onClick.AddListener(CreateSession);
             Join.onClick.AddListener(JoinSession);
-            exitButton.onClick.AddListener(QuitGame);
+            if (exitButton != null) exitButton.onClick.AddListener(QuitGame);
             InputFieldUser.onValueChanged.AddListener(OnInputChanged);
             InputFieldCode.onValueChanged.AddListener(OnInputChanged);
             BindSettings();
@@ -162,6 +162,7 @@ namespace OrdenOnline
             if (actionButton != null) actionButton.onClick.RemoveListener(HandleAction);
             if (answerInput != null) answerInput.onValueChanged.RemoveListener(OnAnswerChanged);
             if (CardsBoard != null) CardsBoard.Selected -= SelectSlot;
+            if (exitButton != null) exitButton.onClick.RemoveListener(QuitGame);
             if (Create != null) Create.onClick.RemoveListener(CreateSession);
             if (Join != null) Join.onClick.RemoveListener(JoinSession);
             if (InputFieldUser != null) InputFieldUser.onValueChanged.RemoveListener(OnInputChanged);
@@ -484,18 +485,18 @@ namespace OrdenOnline
             answerInput.interactable=waiting && s.CanPlace;
             SetVisible(peopleWhoVoted.gameObject,voting);
             peopleWhoVoted.text=voting ? $"{s.VotesReceived} de {s.VotesNeeded} votos" : "";
-            CardsBoard.Render(s,(placing && isAuthor) || canVote,voting ? (canVote ? selectedIndex : s.OwnVote) : -1);
+            CardsBoard.Render(s,(placing && isAuthor) || canVote,voting ? (canVote ? selectedIndex : s.OwnVote) : -1, profiles);
             authorLabel.text="";
             switch (s.Phase)
             {
                 case RoundPhase.WaitingForPlacement:
                     Answer.text="Tu carta ya está en la mesa";
-                    SetActionButton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && IsAnswerValid());
+                    SetActionButton(s.CanPlace ? "Publicar" : "Esperando…",s.CanPlace && IsAnswerValid());
                     break;
                 case RoundPhase.WritingAnswer:
                     Answer.text=isAuthor ? draft : s.ActivePlayerName+" está eligiendo posición";
                     authorLabel.text=isAuthor ? "Pulsa un + para publicar y votar" : "";
-                    SetActionButton(isAuthor ? "Cancelar" : "Publicar respuesta",isAuthor);
+                    SetActionButton(isAuthor ? "Cancelar" : "Publicar",isAuthor);
                     break;
                 case RoundPhase.Voting:
                     Answer.text=s.PendingAnswer;

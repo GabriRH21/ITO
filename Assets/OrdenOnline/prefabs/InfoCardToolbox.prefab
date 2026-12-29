@@ -499,6 +499,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1120893517804946262}
+  - component: {fileID: 3903451343510611278}
   m_Layer: 5
   m_Name: InfoCardToolbox
   m_TagString: Untagged
@@ -535,6 +536,30 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 650, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3903451343510611278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4908080821476572128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 396b0e4b026447c7af5ccb5392deae09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrdenOnline.InfoCardToolbox
+  background: {fileID: 1333318881761780394}
+  border: {fileID: 8658650967032019812}
+  playerName: {fileID: 3952140846186496661}
+  answerText: {fileID: 6310774281016492629}
+  numberText: {fileID: 5706165675589754920}
+  padlockImage: {fileID: 7447991077398332681}
+  closeButton: {fileID: 8227028629905501218}
+  backCard: {fileID: 6901202729412423408}
+  card: {fileID: 5397144901140397667}
+  faceImage: {fileID: 236688460382859516}
+  whiteBlend: 0.88
+  overlayOpacity: 0.6
 --- !u!1 &5085733739186764761
 GameObject:
   m_ObjectHideFlags: 0
@@ -1120,7 +1145,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: UNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremos
+  m_text: UNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con dos cuchillos de cocina atados en los extremosUNa escoba con d escoba con dos cuchillos de cocina atados en los extremos
   m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 9a641ff3b29f390459012f30a852993a, type: 2}
   m_sharedMaterial: {fileID: 2743315699459640216, guid: 9a641ff3b29f390459012f30a852993a, type: 2}
@@ -1147,12 +1172,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15
+  m_fontSize: 20
   m_fontSizeBase: 15
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 13
+  m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
