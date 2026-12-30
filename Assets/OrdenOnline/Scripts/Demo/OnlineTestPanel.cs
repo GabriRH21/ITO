@@ -136,7 +136,7 @@ namespace OrdenOnline
             BindSettings();
             if (HowToLogo != null) HowToLogo.onClick.AddListener(ShowHelp);
             if (HowToText != null && HowToText != HowToLogo) HowToText.onClick.AddListener(ShowHelp);
-            startButton.onClick.AddListener(StartRandomRound);
+            startButton.onClick.AddListener(OpenRoundPanel);
             if (copyButton != null) copyButton.onClick.AddListener(CopyRoomCode);
             if (leaveButton != null) leaveButton.onClick.AddListener(LeaveRoom);
             if (profiles == null || leaveButton == null || copyButton == null)
@@ -155,10 +155,11 @@ namespace OrdenOnline
         private void OnDisable()
         {
             if (!bound) return;
+            DestroyRoundPanel();
             bound = false;
             if (copyButton != null) copyButton.onClick.RemoveListener(CopyRoomCode);
             if (leaveButton != null) leaveButton.onClick.RemoveListener(LeaveRoom);
-            if (startButton != null) startButton.onClick.RemoveListener(StartRandomRound);
+            if (startButton != null) startButton.onClick.RemoveListener(OpenRoundPanel);
             if (actionButton != null) actionButton.onClick.RemoveListener(HandleAction);
             if (answerInput != null) answerInput.onValueChanged.RemoveListener(OnAnswerChanged);
             if (CardsBoard != null) CardsBoard.Selected -= SelectSlot;
@@ -317,6 +318,7 @@ namespace OrdenOnline
 
         private void ShowError(string message)
         {
+            if (quest != null && overlay.activeSelf) { quest.ShowError(message); return; }
             if (playersInfo != null && online != null && !online.InRoom)
             {
                 playersInfo.richText = false;
@@ -330,6 +332,99 @@ namespace OrdenOnline
         private static void SetVisible(GameObject panel, bool visible)
         {
             if (panel != null && panel.activeSelf != visible) panel.SetActive(visible);
+        }
+
+        [Header("Next round")]
+        [SerializeField] private QuestToolboxUI questToolboxPrefab;
+        [SerializeField, Range(0f, 1f)] private float backdropOpacity = 0.62f;
+        private QuestToolboxUI quest;
+        private GameObject overlay;
+        private RoundPhase openedFrom;
+        private int openedRound;
+
+        private bool CanChooseRound()
+        {
+            var s = online?.CurrentState;
+            return bound && s != null && s.IsHost && !online.IsClosing && !online.IsBusy &&
+                (s.Phase == RoundPhase.Lobby || s.Phase == RoundPhase.Results) &&
+                s.Players.Length >= HostRoom.MinPlayers;
+        }
+
+        private void OpenRoundPanel()
+        {
+            if (!CanChooseRound() || (overlay != null && overlay.activeSelf)) return;
+            CloseSettings();
+            if (overlay == null)
+            {
+                var canvas = startButton.GetComponentInParent<Canvas>(true);
+                if (canvas == null || questToolboxPrefab == null)
+                {
+                    Debug.LogError("Asigna Quest Toolbox Prefab y revisa el Canvas del lobby.", this);
+                    return;
+                }
+                var parent = canvas.rootCanvas.transform;
+                overlay = new GameObject("Quest Overlay", typeof(RectTransform), typeof(Image));
+                overlay.layer = parent.gameObject.layer;
+                var area = (RectTransform)overlay.transform;
+                area.SetParent(parent, false);
+                area.anchorMin = Vector2.zero;
+                area.anchorMax = Vector2.one;
+                area.offsetMin = area.offsetMax = Vector2.zero;
+                var shade = overlay.GetComponent<Image>();
+                shade.color = new Color(0,0,0,backdropOpacity);
+                shade.raycastTarget = true;
+
+                quest = Instantiate(questToolboxPrefab, area, false);
+                var rect = (RectTransform)quest.transform;
+                var size = rect.rect.size;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f,0.5f);
+                rect.sizeDelta = size;
+                rect.anchoredPosition = Vector2.zero;
+                quest.gameObject.SetActive(true);
+                openedFrom = online.CurrentState.Phase;
+                openedRound = online.CurrentState.Round;
+                if (!quest.Initialize(HideRoundPanel, ChooseRandom, ChooseCustom, questionBank.Count > 0))
+                {
+                    DestroyRoundPanel();
+                    return;
+                }
+            }
+            overlay.transform.SetAsLastSibling();
+            overlay.SetActive(true);
+            quest.SetAvailable(true);
+        }
+
+        // Keep the same instance and draft until the host actually starts or leaves.
+        private void HideRoundPanel()
+        {
+            if (overlay != null) overlay.SetActive(false);
+        }
+
+        private void DestroyRoundPanel()
+        {
+            HideRoundPanel();
+            if (overlay != null) Destroy(overlay);
+            overlay = null;
+            quest = null;
+        }
+
+        private void RefreshRoundPanel(RoomSnapshot state)
+        {
+            if (overlay == null) return;
+            if (state == null || !state.IsHost || online.IsClosing ||
+                state.Phase != openedFrom || state.Round != openedRound)
+                DestroyRoundPanel();
+            else quest.SetAvailable(CanChooseRound());
+        }
+
+        private void ChooseRandom()
+        {
+            if (overlay != null && overlay.activeSelf && CanChooseRound()) StartRandomRound();
+        }
+
+        private void ChooseCustom(RoundQuestion question)
+        {
+            if (overlay != null && overlay.activeSelf && CanChooseRound()) online.StartRound(question);
         }
 
         public void StartRandomRound()
@@ -402,7 +497,7 @@ namespace OrdenOnline
                     if (s.IsHost) online.RevealCards();
                     break;
                 case RoundPhase.Results:
-                    StartRandomRound();
+                    OpenRoundPanel();
                     break;
             }
         }
@@ -432,6 +527,7 @@ namespace OrdenOnline
         {
             if (!bound || online == null) return;
             var s = online.CurrentState;
+            RefreshRoundPanel(s);
             bool lobby = s != null && s.Phase == RoundPhase.Lobby;
             var nextScreen = s == null ? MainMenu : lobby ? Lobby : Gameplay;
             if (currentScreen != nextScreen || online.IsClosing) CloseSettings();
@@ -491,12 +587,12 @@ namespace OrdenOnline
             {
                 case RoundPhase.WaitingForPlacement:
                     Answer.text="Tu carta ya está en la mesa";
-                    SetActionButton(s.CanPlace ? "Publicar" : "Esperando…",s.CanPlace && IsAnswerValid());
+                    SetActionButton(s.CanPlace ? "Publicar respuesta" : "Esperando…",s.CanPlace && IsAnswerValid());
                     break;
                 case RoundPhase.WritingAnswer:
                     Answer.text=isAuthor ? draft : s.ActivePlayerName+" está eligiendo posición";
                     authorLabel.text=isAuthor ? "Pulsa un + para publicar y votar" : "";
-                    SetActionButton(isAuthor ? "Cancelar" : "Publicar",isAuthor);
+                    SetActionButton(isAuthor ? "Cancelar" : "Publicar respuesta",isAuthor);
                     break;
                 case RoundPhase.Voting:
                     Answer.text=s.PendingAnswer;
